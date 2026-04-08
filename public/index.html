@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="pt" data-tema="escuro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0A2647">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SocialVitrine · Plataforma Inteligente</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   SISTEMA DE TEMAS (claro / escuro)
+══════════════════════════════════════ */
+:root {
+  --az: #0A2647; --az2: #144272; --az3: #205295;
+  --ou: #C5A059; --ou2: #D4B06A; --ou3: rgba(197,160,89,.12);
+  --r:16px; --r2:12px; --r3:8px; --r4:6px;
+}
+[data-tema="escuro"] {
+  --bg:  #070B14; --bg2: #0C1220; --bg3: #111827;
+  --sur: #131F33; --sur2:#1A2840; --sur3:#202F48;
+  --brd: #1E3050; --brd2:#2A3F62;
+  --tx:  #E0E8F0; --tx2: #A0B2C8; --tx3: #607090;
+  --shadow: rgba(0,0,0,.5);
+}
+[data-tema="claro"] {
+  --bg:  #F0F4F8; --bg2: #E8EEF5; --bg3: #DDE5EE;
+  --sur: #FFFFFF; --sur2:#F5F8FC; --sur3:#EBF0F8;
+  --brd: #D0DCE8; --brd2:#C0CDD8;
+  --tx:  #0A1628; --tx2: #3A5070; --tx3: #7890A8;
+  --shadow: rgba(10,38,71,.12);
+}
+/* ══════════════════════════════════════
+   BASE
+══════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+::selection{background:var(--ou3);color:var(--ou)}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:var(--brd2);border-radius:2px}
+a{color:var(--ou);text-decoration:none}
+button{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* ══════════════════════════════════════
+   ECRÃ DE LOGIN
+══════════════════════════════════════ */
+#login{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);transition:opacity .4s,transform .4s}
+#login.sair{opacity:0;transform:scale(1.04);pointer-events:none}
+.l-fundo{position:absolute;inset:0;overflow:hidden}
+.l-fundo::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(10,38,71,.15) 0%,transparent 70%);top:-150px;left:-150px}
+.l-fundo::after{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(197,160,89,.08) 0%,transparent 70%);bottom:-100px;right:-100px}
+.l-cartao{position:relative;z-index:1;width:100%;max-width:420px;background:var(--sur);border:1px solid var(--brd);border-radius:20px;padding:44px 40px;box-shadow:0 24px 60px var(--shadow)}
+.l-logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:6px}
+.l-logo-ic{width:42px;height:42px;background:linear-gradient(135deg,var(--az),var(--az3));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;font-weight:700}
+.l-marca{font-family:'Fraunces',serif;font-size:1.7rem;font-style:italic;color:var(--tx)}
+.l-desc{text-align:center;font-size:.73rem;color:var(--tx3);margin-bottom:30px;text-transform:uppercase;letter-spacing:.6px}
+.l-erro{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:var(--r4);padding:9px 13px;font-size:.76rem;color:#ef4444;margin-bottom:14px;display:none}
+.campo{margin-bottom:16px}
+.rotulo{display:block;font-size:.69rem;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.entrada{width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r3);padding:12px 14px;color:var(--tx);font-size:.88rem;outline:none;transition:border-color .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.entrada:focus{border-color:var(--az3)}
+.entrada::placeholder{color:var(--tx3)}
+.btn-entrar{width:100%;padding:13px;border:none;border-radius:var(--r3);cursor:pointer;background:linear-gradient(135deg,var(--az),var(--az3));color:#fff;font-size:.88rem;font-weight:600;transition:all .2s;margin-top:4px;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-entrar:hover{box-shadow:0 6px 24px rgba(10,38,71,.4);transform:translateY(-1px)}
+.btn-entrar:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.l-rodape{text-align:center;margin-top:20px;font-size:.68rem;color:var(--tx3)}
+.l-versao{display:inline-block;background:var(--ou3);color:var(--ou);font-size:.6rem;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid rgba(197,160,89,.2)}
+
+/* ══════════════════════════════════════
+   APP LAYOUT
+══════════════════════════════════════ */
+#app{display:none;min-height:100vh}
+#app.activo{display:flex;flex-direction:column}
+
+/* ══════════════════════════════════════
+   BARRA LATERAL
+══════════════════════════════════════ */
+.bl{position:fixed;top:0;left:0;bottom:0;width:256px;background:var(--az);display:flex;flex-direction:column;z-index:400;transition:transform .3s cubic-bezier(.4,0,.2,1);overflow:hidden}
+.bl::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to top,rgba(197,160,89,.04),transparent);pointer-events:none}
+.bl-topo{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.bl-logo{display:flex;align-items:center;gap:10px}
+.bl-logo-ic{width:32px;height:32px;background:var(--ou);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--az);flex-shrink:0}
+.bl-marca{font-family:'Fraunces',serif;font-size:1.25rem;font-style:italic;color:#fff;letter-spacing:-.3px}
+.bl-versao{font-size:.56rem;color:rgba(255,255,255,.4);margin-top:2px}
+.bl-proj{margin:12px 10px 0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r3);padding:9px 11px;cursor:pointer;transition:all .15s}
+.bl-proj:hover{background:rgba(255,255,255,.08)}
+.bl-proj-label{font-size:.58rem;font-weight:600;color:rgba(197,160,89,.7);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between}
+.bl-proj-nome{font-size:.8rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px}
+.bl-proj-ic{font-size:.95rem}
+.bl-nav{flex:1;padding:10px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:1px}
+.bl-grp{padding:10px 10px 4px;font-size:.57rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:1.8px;text-transform:uppercase}
+.bl-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--r3);cursor:pointer;font-size:.81rem;font-weight:500;color:rgba(255,255,255,.55);border:none;background:none;width:100%;text-align:left;transition:all .15s;position:relative}
+.bl-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85)}
+.bl-item.act{background:rgba(197,160,89,.12);color:var(--ou);font-weight:600}
+.bl-item.act::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2px;background:var(--ou);border-radius:0 2px 2px 0}
+.bl-item svg{width:15px;height:15px;flex-shrink:0;opacity:.65}
+.bl-item.act svg{opacity:1}
+.notif-b{margin-left:auto;min-width:18px;height:18px;background:#ef4444;color:#fff;font-size:.55rem;font-weight:700;border-radius:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center}
+.notif-d{margin-left:auto;min-width:18px;height:18px;background:var(--ou);color:var(--az);font-size:.55rem;font-weight:700;border-radius:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center}
+.bl-util{padding:12px 10px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:4px}
+.bl-util-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r3);font-size:.75rem;color:rgba(255,255,255,.45);cursor:pointer;border:none;background:none;width:100%;transition:all .15s}
+.bl-util-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.7)}
+.bl-util-item svg{width:13px;height:13px;flex-shrink:0}
+.ia-indicator{padding:7px 12px;margin:0 8px 8px;background:rgba(197,160,89,.07);border:1px solid rgba(197,160,89,.15);border-radius:var(--r3);font-size:.67rem;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:6px}
+.ponto{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.p-ok{background:#22c55e}.p-off{background:rgba(255,255,255,.2)}.p-av{background:#f59e0b}
+
+/* ══════════════════════════════════════
+   TOPO MOBILE
+══════════════════════════════════════ */
+.topo-mob{position:sticky;top:0;z-index:300;background:rgba(7,11,20,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,48,80,.8);display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.topo-mob-marca{font-family:'Fraunces',serif;font-size:1.05rem;font-style:italic;color:#fff}
+.topo-mob-dir{display:flex;align-items:center;gap:7px}
+.icb{width:34px;height:34px;border-radius:var(--r3);background:var(--sur2);border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--tx2);transition:all .15s;position:relative}
+.icb:hover{border-color:rgba(197,160,89,.3);color:var(--ou)}
+.icb svg{width:15px;height:15px}
+.icb-dot{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:#ef4444;border:2px solid var(--bg)}
+
+/* ══════════════════════════════════════
+   SOBREPOSIÇÃO
+══════════════════════════════════════ */
+.sob{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:399;display:none;backdrop-filter:blur(4px)}
+.sob.vis{display:block}
+
+/* ══════════════════════════════════════
+   CONTEÚDO
+══════════════════════════════════════ */
+.conteudo{padding:28px 24px 90px}
+@media(min-width:769px){
+  .bl{transform:translateX(0)!important}
+  .topo-mob,.nav-mob{display:none!important}
+  .conteudo{margin-left:256px;padding:36px 40px 60px;max-width:1280px}
+  .fab{bottom:28px!important;right:28px!important}
+}
+@media(max-width:768px){
+  .bl{transform:translateX(-100%)}
+  .bl.aberta{transform:translateX(0)}
+}
+.ecra{display:none;animation:ap .22s ease}
+.ecra.act{display:block}
+@keyframes ap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════════════════════════════════════
+   NAV MOBILE
+══════════════════════════════════════ */
+.nav-mob{position:fixed;bottom:0;left:0;right:0;z-index:300;background:rgba(7,11,20,.98);backdrop-filter:blur(20px);border-top:1px solid rgba(30,48,80,.8);display:flex}
+.nm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 3px 6px;gap:3px;border:none;background:none;color:rgba(255,255,255,.35);cursor:pointer;transition:color .15s;position:relative}
+.nm.act{color:var(--ou)}
+.nm svg{width:18px;height:18px}
+.nm-t{font-size:.57rem;font-weight:500}
+.nm-n{position:absolute;top:4px;right:calc(50% - 17px);min-width:14px;height:14px;background:#ef4444;color:#fff;font-size:.5rem;font-weight:700;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+
+/* FAB */
+.fab{position:fixed;bottom:72px;right:14px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--ou),#B8903C);color:var(--az);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(197,160,89,.4);z-index:200;font-size:1.4rem;font-weight:700;transition:all .2s}
+.fab:hover{transform:scale(1.08)}
+
+/* ══════════════════════════════════════
+   COMPONENTES
+══════════════════════════════════════ */
+.pg-header{margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.pg-titulo{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--tx);line-height:1.1}
+.pg-sub{font-size:.75rem;color:var(--tx3);margin-top:3px}
+.pg-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* HERÓI DASHBOARD */
+.heroi{background:linear-gradient(135deg,var(--az),var(--az2));border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:26px;margin-bottom:22px;position:relative;overflow:hidden}
+.heroi::before{content:'';position:absolute;top:-60px;right:-60px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(197,160,89,.1) 0%,transparent 70%)}
+.heroi::after{content:'';position:absolute;bottom:-40px;left:40%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.03) 0%,transparent 70%)}
+.heroi-kicker{font-size:.68rem;font-weight:600;color:rgba(197,160,89,.8);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.heroi-kicker::before{content:'';width:18px;height:1px;background:var(--ou)}
+.heroi-titulo{font-family:'Fraunces',serif;font-size:1.55rem;color:#fff;line-height:1.25;margin-bottom:10px}
+.heroi-meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.heroi-badge{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;color:rgba(255,255,255,.6)}
+.heroi-badge strong{color:rgba(255,255,255,.9)}
+.pico-live{display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);color:#22c55e;font-size:.67rem;font-weight:600;padding:3px 9px;border-radius:20px}
+.pico-live::before{content:'';width:5px;height:5px;background:#22c55e;border-radius:50%;animation:pulsar 1.5s infinite}
+@keyframes pulsar{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* GRELHA DE STATS */
+.g-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}
+@media(min-width:600px){.g-stats{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.g-stats{grid-template-columns:repeat(6,1fr)}}
+.stat{background:var(--sur);border:1px solid var(--brd);border-radius:var(--r2);padding:16px;transition:all .2s;position:relative;overflow:hidden}
+.stat:hover{border-color:var(--brd2);transform:translateY(-1px)}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--cor,var(--ou))}
+.stat-val{font-family:'Fraunces',serif;font-size:2rem;color:var(--cor,var(--ou));line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:.67rem;color:var(--tx3)}
+.stat-d{font-size:.62rem;color:var(--tx3);margin-top:2px}
+
+/* CARTÕES */
+.cartao{background:var(--sur);border:1px solid var(--brd);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.cartao-sm{background:var(--sur2);border:1px solid var(--brd);border-radius:var(--r2);padding:14px}
+.cartao-az{background:linear-gradient(135deg,var(--az),var(--az2));border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:18px;margin-bottom:14px}
+
+/* SECÇÃO */
+.sec{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-titulo{font-size:.68rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:1.5px}
+.sec-link{font-size:.73rem;color:var(--ou);background:none;border:none;cursor:pointer}
+
+/* GRELHA DE POSTS */
+.g-posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.post-c{background:var(--sur);border:1px solid var(--brd);border-radius:var(--r);overflow:hidden;transition:all .2s;cursor:pointer;position:relative}
+.post-c:hover{border-color:rgba(197,160,89,.3);transform:translateY(-2px);box-shadow:0 8px 32px var(--shadow)}
+.post-img{width:100%;height:180px;object-fit:cover;display:block;background:var(--sur2)}
+.post-ph{width:100%;height:180px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;background:var(--sur2)}
+.post-corpo{padding:14px}
+.post-titulo{font-family:'Fraunces',serif;font-size:.95rem;color:var(--tx);line-height:1.35;margin-bottom:6px}
+.post-leg{font-size:.72rem;color:var(--tx3);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+.post-rodape{padding:10px 14px;border-top:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between}
+
+/* CARTÃO PROJECTO */
+.proj-c{background:var(--sur);border:1px solid var(--brd);border-radius:var(--r);padding:20px;transition:all .2s;cursor:pointer;position:relative}
+.proj-c:hover{border-color:rgba(197,160,89,.25);box-shadow:0 4px 20px var(--shadow)}
+.proj-c.activo{border-color:rgba(197,160,89,.35)}
+.proj-c-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.proj-ic{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.proj-nome{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--tx);margin-bottom:3px}
+.proj-desc{font-size:.72rem;color:var(--tx3)}
+.proj-stats{display:flex;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--brd)}
+.proj-stat{text-align:center}
+.proj-stat-val{font-size:1.1rem;font-weight:700;color:var(--tx)}
+.proj-stat-lbl{font-size:.6rem;color:var(--tx3)}
+
+/* VALIDAÇÃO LADO-A-LADO */
+.val-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.val-grid{grid-template-columns:1fr}}
+.val-lado{background:var(--sur);border:1px solid var(--brd);border-radius:var(--r);padding:16px}
+.val-lado-titulo{font-size:.67rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.val-original{border-color:rgba(197,160,89,.2)}
+.val-gerado{border-color:rgba(32,82,149,.3)}
+.val-cartao-wrap{background:var(--sur);border:1px solid var(--brd);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.val-cartao-cima{display:flex}
+.val-min{width:120px;min-height:120px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--sur2)}
+.val-min img{width:120px;height:100%;object-fit:cover}
+.val-info{flex:1;padding:14px}
+.val-titulo{font-family:'Fraunces',serif;font-size:1rem;color:var(--tx);line-height:1.3;margin-bottom:5px}
+.val-leg{font-size:.73rem;color:var(--tx3);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.val-acoes{display:flex;align-items:center;gap:7px;padding:10px 14px;border-top:1px solid var(--brd);flex-wrap:wrap}
+
+/* CALENDAR AGENDADOS */
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cal-titulo{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--tx)}
+.cal-list .cal-item{display:flex;gap:12px;align-items:flex-start;padding:13px;background:var(--sur);border:1px solid var(--brd);border-radius:var(--r2);margin-bottom:9px;transition:all .15s}
+.cal-item:hover{border-color:var(--brd2)}
+.cal-hora{text-align:center;flex-shrink:0;background:var(--ou3);border:1px solid rgba(197,160,89,.2);border-radius:var(--r3);padding:8px 10px;min-width:44px}
+.cal-hora-h{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--ou);line-height:1}
+.cal-hora-m{font-size:.54rem;color:var(--tx3);margin-top:1px}
+.cal-info{flex:1;min-width:0}
+.cal-info-titulo{font-size:.84rem;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.cal-info-meta{font-size:.67rem;color:var(--tx3)}
+
+/* PASTILHAS */
+.past{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:.62rem;font-weight:600;white-space:nowrap}
+.p-prev  {background:rgba(245,158,11,.1);color:#f59e0b;border:1px solid rgba(245,158,11,.2)}
+.p-val   {background:rgba(99,102,241,.1);color:#818cf8;border:1px solid rgba(99,102,241,.2)}
+.p-agen  {background:rgba(34,197,94,.1);color:#22c55e;border:1px solid rgba(34,197,94,.2)}
+.p-pub   {background:rgba(34,211,200,.1);color:#22d3c8;border:1px solid rgba(34,211,200,.2)}
+.p-rej   {background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.2)}
+.p-rasc  {background:rgba(107,114,128,.1);color:#9ca3af;border:1px solid rgba(107,114,128,.2)}
+
+/* CATEGORIAS */
+.cat{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.c-pol{background:rgba(239,68,68,.1);color:#f87171}
+.c-eco{background:rgba(245,158,11,.1);color:#fbbf24}
+.c-mus{background:rgba(196,130,250,.1);color:#c084fc}
+.c-des{background:rgba(34,197,94,.1);color:#4ade80}
+.c-cul{background:rgba(56,189,248,.1);color:#38bdf8}
+.c-edu{background:rgba(251,146,60,.1);color:#fb923c}
+.c-tec{background:rgba(99,102,241,.1);color:#818cf8}
+.c-ger{background:rgba(148,163,184,.1);color:#94a3b8}
+.c-cur{background:rgba(244,114,182,.1);color:#f472b6}
+
+/* REDES SOCIAIS */
+.rede{width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:800;flex-shrink:0}
+.r-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.r-fb{background:#1877f2;color:#fff}
+.r-th{background:#000;color:#fff}
+.r-tk{background:#010101;color:#fff}
+.r-wa{background:#25d366;color:#fff}
+.r-li{background:#0077b5;color:#fff}
+
+/* BOTÕES */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:var(--r3);border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.82rem;font-weight:500;transition:all .18s;white-space:nowrap;text-decoration:none}
+.btn:disabled{opacity:.4;cursor:not-allowed!important;transform:none!important}
+.btn:active:not(:disabled){transform:scale(.97)}
+.b-pri{background:linear-gradient(135deg,var(--az),var(--az3));color:#fff;font-weight:600}
+.b-pri:hover{box-shadow:0 4px 20px rgba(10,38,71,.5);transform:translateY(-1px)}
+.b-ou{background:linear-gradient(135deg,var(--ou),#B8903C);color:var(--az);font-weight:700}
+.b-ou:hover{box-shadow:0 4px 20px rgba(197,160,89,.35);transform:translateY(-1px)}
+.b-sur{background:var(--sur2);color:var(--tx2);border:1px solid var(--brd)}
+.b-sur:hover{background:var(--sur3)}
+.b-ok{background:rgba(34,197,94,.1);color:#22c55e;border:1px solid rgba(34,197,94,.2)}
+.b-ok:hover{background:rgba(34,197,94,.18)}
+.b-mau{background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.2)}
+.b-mau:hover{background:rgba(239,68,68,.18)}
+.b-av{background:rgba(245,158,11,.1);color:#f59e0b;border:1px solid rgba(245,158,11,.2)}
+.b-av:hover{background:rgba(245,158,11,.18)}
+.b-tr{background:rgba(34,211,200,.1);color:#22d3c8;border:1px solid rgba(34,211,200,.2)}
+.b-sm{padding:6px 13px;font-size:.74rem}
+.b-xs{padding:4px 9px;font-size:.67rem;border-radius:5px}
+.b-full{width:100%;justify-content:center}
+.spin::after{content:'';width:10px;height:10px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:girar .6s linear infinite;margin-left:4px}
+@keyframes girar{to{transform:rotate(360deg)}}
+
+/* FORMULÁRIOS */
+.fg{margin-bottom:15px}
+.fl{display:block;font-size:.69rem;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.req{color:#ef4444}
+.fi{width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r3);padding:11px 14px;color:var(--tx);font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--az3)}
+.fi::placeholder{color:var(--tx3)}
+.fi-sel{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23607090' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+.fi-area{resize:vertical;min-height:80px;line-height:1.6}
+.dica{font-size:.67rem;color:var(--tx3);margin-top:4px}
+
+/* TOGGLE */
+.tog-linha{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--brd)}
+.tog-linha:last-child{border-bottom:none}
+.tog-info{flex:1;padding-right:12px}
+.tog-nome{font-size:.83rem;font-weight:500;color:var(--tx)}
+.tog-desc{font-size:.68rem;color:var(--tx3);margin-top:2px}
+.tog{width:40px;height:22px;background:var(--brd2);border-radius:22px;position:relative;cursor:pointer;border:none;transition:background .2s;flex-shrink:0}
+.tog.on{background:linear-gradient(135deg,var(--az),var(--az3))}
+.tog::after{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tog.on::after{left:21px}
+
+/* PIPELINE */
+.pipeline{display:flex;flex-direction:column}
+.passo{display:flex;align-items:flex-start;gap:12px;padding-bottom:16px;position:relative}
+.passo::before{content:'';position:absolute;left:13px;top:28px;bottom:0;width:1px;background:var(--brd)}
+.passo:last-child::before{display:none}
+.pp{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--brd2);background:var(--sur2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.65rem;color:var(--tx3);transition:all .3s}
+.pp.feito{border-color:#22c55e;background:rgba(34,197,94,.1);color:#22c55e}
+.pp.activo{border-color:var(--ou);background:var(--ou3);color:var(--ou);box-shadow:0 0 12px rgba(197,160,89,.2);animation:pulsar 1.5s infinite}
+.p-titulo{font-size:.82rem;font-weight:600;color:var(--tx)}
+.p-desc{font-size:.69rem;color:var(--tx3);margin-top:2px}
+
+/* MODAL */
+.modal-sob{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:800;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(8px)}
+.modal-sob.vis{display:flex}
+@media(min-width:768px){.modal-sob{align-items:center}}
+.modal{background:var(--sur);border:1px solid var(--brd2);border-radius:var(--r) var(--r) 0 0;width:100%;max-width:640px;max-height:88vh;overflow-y:auto;padding:22px}
+@media(min-width:768px){.modal{border-radius:var(--r);margin:auto;max-height:82vh}}
+.modal-pull{width:32px;height:3px;background:var(--brd2);border-radius:2px;margin:0 auto 16px}
+.modal-titulo{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--tx);margin-bottom:3px}
+.modal-sub{font-size:.75rem;color:var(--tx3);margin-bottom:18px}
+.modal-acoes{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.modal-acoes .btn{flex:1;min-width:90px}
+@keyframes subir{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal{animation:subir .22s ease}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--bg2);padding:3px;border-radius:var(--r2);border:1px solid var(--brd);margin-bottom:18px;overflow-x:auto}
+.tab{flex:1;min-width:max-content;padding:7px 8px;text-align:center;font-size:.73rem;font-weight:500;color:var(--tx3);cursor:pointer;border-radius:var(--r3);transition:all .15s;border:none;background:none;white-space:nowrap}
+.tab.on{background:var(--sur);color:var(--tx);font-weight:600;box-shadow:0 1px 6px var(--shadow)}
+
+/* BARRAS */
+.barra-l{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.barra-r{font-size:.67rem;color:var(--tx3);width:75px;text-align:right;flex-shrink:0}
+.barra-p{flex:1;height:7px;background:var(--brd);border-radius:4px;overflow:hidden}
+.barra-f{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.barra-v{font-size:.67rem;font-weight:600;width:36px}
+
+/* REDE SELETOR */
+.r-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--r3);border:1px solid var(--brd);background:var(--bg2);cursor:pointer;font-size:.73rem;font-weight:500;color:var(--tx3);transition:all .15s;user-select:none}
+.r-btn.on{border-color:rgba(197,160,89,.35);color:var(--ou);background:var(--ou3)}
+
+/* VAZIO */
+.vazio{text-align:center;padding:50px 20px;color:var(--tx3)}
+.vazio-ic{font-size:2.6rem;margin-bottom:12px;display:block;opacity:.6}
+.vazio-t{font-family:'Fraunces',serif;font-size:1.05rem;color:var(--tx2);margin-bottom:6px}
+.vazio-d{font-size:.76rem;line-height:1.6;margin-bottom:14px}
+
+/* CAIXA IA */
+.caixa-ia{background:var(--sur2);border:1px solid var(--brd);border-radius:var(--r3);padding:14px;margin-top:11px}
+.ci-titulo{font-size:.68rem;font-weight:700;color:var(--ou);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.ci-corpo{font-size:.78rem;line-height:1.7;white-space:pre-wrap;color:var(--tx2)}
+
+/* DEF SECÇÃO */
+.def-sec{background:var(--sur);border:1px solid var(--brd);border-radius:var(--r);padding:22px;margin-bottom:16px}
+.def-sec-titulo{font-size:.84rem;font-weight:600;color:var(--tx);margin-bottom:18px;display:flex;align-items:center;gap:9px}
+.api-card{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--brd);border-radius:var(--r3);margin-bottom:7px;background:var(--bg2);transition:all .15s}
+.api-card:hover{border-color:var(--brd2)}
+.api-ic{width:36px;height:36px;border-radius:var(--r3);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;flex-shrink:0}
+.api-nome{font-size:.8rem;font-weight:600;color:var(--tx)}
+.api-status{font-size:.67rem;color:var(--tx3);display:flex;align-items:center;gap:4px;margin-top:2px}
+.api-status.ok{color:#22c55e}
+.ia-badge{padding:10px 14px;border-radius:var(--r3);font-size:.77rem;margin-top:10px}
+.ia-ok {background:rgba(34,197,94,.07);color:#22c55e;border:1px solid rgba(34,197,94,.15)}
+.ia-off{background:rgba(239,68,68,.07);color:#ef4444;border:1px solid rgba(239,68,68,.15)}
+
+/* BALANÇA ANGOLA */
+.balanca{background:var(--sur2);border:1px solid var(--brd);border-radius:var(--r3);padding:14px;margin-bottom:16px}
+.bal-t{display:flex;justify-content:space-between;font-size:.67rem;color:var(--tx3);margin-bottom:7px}
+.bal-p{height:8px;background:var(--brd);border-radius:4px;overflow:hidden}
+.bal-ao{height:100%;background:linear-gradient(90deg,var(--ou),#E8C07A);border-radius:4px;transition:width 1s ease}
+
+/* SEPARADOR */
+.sep{height:1px;background:var(--brd);margin:16px 0}
+
+/* TOASTS */
+#toasts{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.toast{background:var(--sur);border:1px solid var(--brd2);border-radius:30px;padding:9px 20px;font-size:.77rem;box-shadow:0 4px 24px var(--shadow);white-space:nowrap;max-width:90vw;text-align:center;animation:tE .2s ease}
+.toast.sair{animation:tS .22s ease forwards}
+.toast.ok  {border-color:rgba(34,197,94,.3);color:#22c55e}
+.toast.mau {border-color:rgba(239,68,68,.3);color:#ef4444}
+.toast.info{border-color:rgba(34,211,200,.3);color:#22d3c8}
+.toast.ouro{border-color:rgba(197,160,89,.3);color:var(--ou)}
+@keyframes tE{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tS{to{opacity:0;transform:translateY(6px)}}
+@media(min-width:769px){#toasts,.fab{bottom:28px}.fab{right:28px}}
+
+/* PESQUISA */
+.pesquisa{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r3);padding:9px 13px;margin-bottom:16px}
+.pesquisa svg{width:14px;height:14px;color:var(--tx3);flex-shrink:0}
+.pesquisa input{flex:1;background:none;border:none;outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:.83rem;color:var(--tx)}
+.pesquisa input::placeholder{color:var(--tx3)}
+
+/* ONBOARDING */
+.onb-passo{background:var(--az);border-radius:var(--r);padding:22px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.onb-passo::after{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.03)}
+.onb-n{font-size:.62rem;font-weight:700;color:rgba(197,160,89,.7);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.onb-titulo{font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:5px}
+.onb-desc{font-size:.73rem;color:rgba(255,255,255,.6);line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ LOGIN ════════════════════ -->
+<div id="login">
+  <div class="l-fundo"></div>
+  <div class="l-cartao">
+    <div class="l-logo"><div class="l-logo-ic">SV</div><div class="l-marca">SocialVitrine</div></div>
+    <div class="l-desc">Angola · Plataforma Inteligente de Conteúdo <span class="l-versao">v4.0</span></div>
+    <div class="l-erro" id="l-erro"></div>
+    <div class="campo"><label class="rotulo">Utilizador</label><input type="text" class="entrada" id="l-u" placeholder="admin" autocomplete="username" onkeydown="if(event.key==='Enter')entrar()"></div>
+    <div class="campo"><label class="rotulo">Password</label><input type="password" class="entrada" id="l-p" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()"></div>
+    <button class="btn-entrar" id="btn-entrar" onclick="entrar()">Entrar na plataforma</button>
+    <div class="l-rodape">SocialVitrine · República de Angola 🇦🇴</div>
+  </div>
+</div>
+
+<!-- ════════════════════ APP ════════════════════ -->
+<div id="app">
+  <div class="sob" id="sob" onclick="fecharBL()"></div>
+
+  <!-- BARRA LATERAL -->
+  <aside class="bl" id="bl">
+    <div class="bl-topo">
+      <div class="bl-logo">
+        <div class="bl-logo-ic">SV</div>
+        <div><div class="bl-marca">SocialVitrine</div><div class="bl-versao">v4.0 · Angola 🇦🇴</div></div>
+      </div>
+    </div>
+    <div class="bl-proj" onclick="ir('projectos',null)" id="bl-proj-activo">
+      <div class="bl-proj-label">Projecto activo <span style="font-size:.9rem">▼</span></div>
+      <div class="bl-proj-nome"><span class="bl-proj-ic" id="bl-proj-ic">🇦🇴</span><span id="bl-proj-nome">A carregar...</span></div>
+    </div>
+    <nav class="bl-nav">
+      <div class="bl-grp">Visão Geral</div>
+      <button class="bl-item act" data-ecra="dashboard"     onclick="ir('dashboard',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="bl-item" data-ecra="projectos"        onclick="ir('projectos',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Projectos
+      </button>
+      <div class="bl-grp">Conteúdo</div>
+      <button class="bl-item" data-ecra="previa"           onclick="ir('previa',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Prévia
+        <span class="notif-d" id="bl-n-prev" style="display:none">0</span>
+      </button>
+      <button class="bl-item" data-ecra="validacao"        onclick="ir('validacao',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        Validação
+        <span class="notif-b" id="bl-n-val" style="display:none">0</span>
+      </button>
+      <button class="bl-item" data-ecra="agendados"        onclick="ir('agendados',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agendados
+      </button>
+      <button class="bl-item" data-ecra="biblioteca"       onclick="ir('biblioteca',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Biblioteca
+      </button>
+      <div class="bl-grp">Motor</div>
+      <button class="bl-item" data-ecra="descoberta"       onclick="ir('descoberta',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Descoberta
+      </button>
+      <button class="bl-item" data-ecra="criar"            onclick="ir('criar',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Criar Publicação
+      </button>
+      <div class="bl-grp">Sistema</div>
+      <button class="bl-item" data-ecra="fontes"           onclick="ir('fontes',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        Fontes
+      </button>
+      <button class="bl-item" data-ecra="analytics"        onclick="ir('analytics',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Analytics
+      </button>
+      <button class="bl-item" data-ecra="definicoes"       onclick="ir('definicoes',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        Definições
+      </button>
+    </nav>
+    <div class="ia-indicator">
+      <div class="ponto p-off" id="p-ia-bl"></div>
+      <span id="t-ia-bl" style="flex:1">IA: A verificar...</span>
+      <button class="tog" id="tog-tema" onclick="alternarTema()" title="Alternar tema claro/escuro"></button>
+    </div>
+    <div class="bl-util">
+      <button class="bl-util-item" id="btn-pwa" onclick="instalarPWA()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 12h8M12 8v8"/></svg>
+        Instalar como App
+      </button>
+      <button class="bl-util-item" onclick="sair()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Terminar Sessão
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOPO MOBILE -->
+  <div class="topo-mob">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="icb" onclick="abrirBL()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
+      <div class="topo-mob-marca">SocialVitrine</div>
+    </div>
+    <div class="topo-mob-dir">
+      <div class="icb" onclick="ir('previa',null)" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><div class="icb-dot" id="tp-prev" style="display:none"></div></div>
+      <div class="icb" onclick="ir('validacao',null)" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="icb-dot" id="tp-val" style="display:none"></div></div>
+      <div class="icb" onclick="ir('definicoes',null)" id="tp-av" style="font-size:.62rem;font-weight:700;color:var(--ou)">SV</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ CONTEÚDO ════════════════════ -->
+  <div class="conteudo">
+
+    <!-- DASHBOARD -->
+    <div class="ecra act" id="ecra-dashboard">
+      <div class="heroi">
+        <div class="heroi-kicker" id="h-periodo">☀️ Bom dia</div>
+        <div class="heroi-titulo" id="h-msg">Bem-vindo ao SocialVitrine</div>
+        <div class="heroi-meta">
+          <div class="heroi-badge">📅 <strong id="h-data">—</strong></div>
+          <div class="heroi-badge">🌍 <strong>Luanda, Angola</strong></div>
+          <div id="h-pico"></div>
+        </div>
+      </div>
+
+      <div class="g-stats">
+        <div class="stat" style="--cor:#f59e0b"><div class="stat-val" id="st-prev">—</div><div class="stat-lbl">Em Prévia</div></div>
+        <div class="stat" style="--cor:#818cf8"><div class="stat-val" id="st-val">—</div><div class="stat-lbl">Validação</div></div>
+        <div class="stat" style="--cor:#22c55e"><div class="stat-val" id="st-agen">—</div><div class="stat-lbl">Agendados</div></div>
+        <div class="stat" style="--cor:#22d3c8"><div class="stat-val" id="st-pub">—</div><div class="stat-lbl">Publicados</div></div>
+        <div class="stat" style="--cor:var(--ou)"><div class="stat-val" id="st-fontes">—</div><div class="stat-lbl">Fontes Activas</div></div>
+        <div class="stat" style="--cor:#38bdf8"><div class="stat-val" id="st-proj">—</div><div class="stat-lbl">Projectos</div></div>
+      </div>
+
+      <div class="sec"><div class="sec-titulo">Pipeline de Automação</div><button class="btn b-ou b-sm" onclick="executarDescoberta()">▶ Executar</button></div>
+      <div class="cartao" style="margin-bottom:20px">
+        <div class="pipeline" id="pipeline">
+          <div class="passo"><div class="pp feito" id="pp1">✓</div><div><div class="p-titulo">Monitorização de Fontes</div><div class="p-desc" id="pp1d">A carregar fontes...</div></div></div>
+          <div class="passo"><div class="pp" id="pp2">2</div><div><div class="p-titulo">Verificação de Credibilidade com IA</div><div class="p-desc" id="pp2d">Aguarda execução</div></div></div>
+          <div class="passo"><div class="pp" id="pp3">3</div><div><div class="p-titulo">Geração de Conteúdo Optimizado</div><div class="p-desc" id="pp3d">Aguarda verificação</div></div></div>
+          <div class="passo"><div class="pp" id="pp4">4</div><div><div class="p-titulo">Posts prontos para validação</div><div class="p-desc" id="pp4d">Aguarda processamento</div></div></div>
+        </div>
+      </div>
+
+      <div class="sec"><div class="sec-titulo">Prévias Recentes</div><button class="sec-link" onclick="ir('previa',null)">Ver todas →</button></div>
+      <div id="dash-lista"></div>
+    </div>
+
+    <!-- PROJECTOS -->
+    <div class="ecra" id="ecra-projectos">
+      <div class="pg-header">
+        <div><div class="pg-titulo">Projectos</div><div class="pg-sub">Gestão de marcas e contas — máx. 3 projectos</div></div>
+        <div class="pg-acoes"><button class="btn b-ou b-sm" onclick="abrirModal('novo-projeto')">+ Novo Projecto</button></div>
+      </div>
+      <div id="lista-projectos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px"></div>
+    </div>
+
+    <!-- PRÉVIA -->
+    <div class="ecra" id="ecra-previa">
+      <div class="pg-header">
+        <div><div class="pg-titulo">Prévia</div><div class="pg-sub">Posts gerados automaticamente — aguardam revisão</div></div>
+        <div class="pg-acoes">
+          <select class="fi fi-sel b-sm" id="prev-proj" style="width:auto" onchange="renderizarPrevia()"><option value="all">Todos os projectos</option></select>
+          <button class="btn b-ou b-sm" onclick="executarDescoberta()">+ Gerar Posts</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabs-prev">
+        <button class="tab on"  onclick="filtrarPrevia(this,'todos')">Todos</button>
+        <button class="tab" onclick="filtrarPrevia(this,'politics')">Política</button>
+        <button class="tab" onclick="filtrarPrevia(this,'economy')">Economia</button>
+        <button class="tab" onclick="filtrarPrevia(this,'music')">Música</button>
+        <button class="tab" onclick="filtrarPrevia(this,'sport')">Desporto</button>
+        <button class="tab" onclick="filtrarPrevia(this,'technology')">Tech</button>
+      </div>
+      <div class="g-posts" id="g-previa"></div>
+    </div>
+
+    <!-- VALIDAÇÃO -->
+    <div class="ecra" id="ecra-validacao">
+      <div class="pg-header"><div><div class="pg-titulo">Validação</div><div class="pg-sub" id="val-sub">Painel editorial — aprovação humana</div></div></div>
+      <div id="val-lista"></div>
+    </div>
+
+    <!-- AGENDADOS -->
+    <div class="ecra" id="ecra-agendados">
+      <div class="pg-header">
+        <div><div class="pg-titulo">Agendados</div><div class="pg-sub">Calendário editorial · Fuso: Angola (WAT, UTC+1)</div></div>
+        <div class="pg-acoes">
+          <select class="fi fi-sel b-sm" id="agen-proj" style="width:auto" onchange="renderizarAgendados()"><option value="all">Todos os projectos</option></select>
+        </div>
+      </div>
+      <div class="balanca">
+        <div class="bal-t"><span>🇦🇴 Angola</span><span>🌍 Internacional</span></div>
+        <div class="bal-p"><div class="bal-ao" id="bal-ao" style="width:40%"></div></div>
+        <div class="bal-t" style="margin-top:4px;margin-bottom:0"><span id="bal-ao-pct">40%</span><span id="bal-in-pct">60%</span></div>
+      </div>
+      <div class="cal-list" id="cal-lista"></div>
+    </div>
+
+    <!-- BIBLIOTECA -->
+    <div class="ecra" id="ecra-biblioteca">
+      <div class="pg-header"><div><div class="pg-titulo">Biblioteca</div><div class="pg-sub">Arquivo completo de conteúdos publicados</div></div></div>
+      <div class="pesquisa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Pesquisar na biblioteca..." id="bib-pesq" oninput="pesquisarBiblioteca()"></div>
+      <div class="g-posts" id="g-bib"></div>
+    </div>
+
+    <!-- DESCOBERTA -->
+    <div class="ecra" id="ecra-descoberta">
+      <div class="pg-header"><div><div class="pg-titulo">Descoberta</div><div class="pg-sub">Motor inteligente de detecção de conteúdo</div></div></div>
+      <div class="cartao-az" style="margin-bottom:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div>
+            <div style="font-size:.84rem;font-weight:600;color:#fff;margin-bottom:3px">Motor de Automação</div>
+            <div style="font-size:.7rem;color:rgba(255,255,255,.55)">Última execução: <span id="disc-ultima">Nunca</span> · Balanço: <strong style="color:var(--ou)">40% Angola · 60% Internacional</strong></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn b-sur b-sm" onclick="ir('fontes',null)">⚙ Fontes</button>
+            <button class="btn b-ou b-sm" id="btn-disc" onclick="executarDescoberta()">▶ Descobrir Agora</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)">
+          <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:1.4rem;color:var(--ou)" id="disc-total">—</div><div style="font-size:.62rem;color:rgba(255,255,255,.45)">Descobertos</div></div>
+          <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:1.4rem;color:#22c55e" id="disc-add">—</div><div style="font-size:.62rem;color:rgba(255,255,255,.45)">Adicionados</div></div>
+          <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:1.4rem;color:#ef4444" id="disc-rej">—</div><div style="font-size:.62rem;color:rgba(255,255,255,.45)">Rejeitados</div></div>
+        </div>
+      </div>
+      <div id="disc-lista"></div>
+    </div>
+
+    <!-- CRIAR PUBLICAÇÃO -->
+    <div class="ecra" id="ecra-criar">
+      <div class="pg-header"><div><div class="pg-titulo">Criar Publicação</div><div class="pg-sub">Editor com assistência de Inteligência Artificial</div></div></div>
+      <!-- GERADOR DE TÍTULOS -->
+      <div class="cartao-sm" style="margin-bottom:16px">
+        <div style="font-size:.72rem;font-weight:700;color:var(--ou);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">⚡ Gerador de Títulos Virais</div>
+        <input type="text" class="fi" id="c-viral-in" placeholder="Cole a notícia ou palavras-chave..." style="margin-bottom:8px">
+        <div style="display:flex;gap:8px">
+          <select class="fi fi-sel" id="c-viral-cat" style="flex:1"><option value="">Categoria...</option><option value="politics">Política</option><option value="economy">Economia</option><option value="music">Música</option><option value="sport">Desporto</option><option value="culture">Cultura</option><option value="technology">Tecnologia</option><option value="curiosity">Curiosidades</option></select>
+          <button class="btn b-ou b-sm" id="btn-titulos" onclick="gerarTitulos()" style="flex:1">⚡ Gerar Títulos</button>
+        </div>
+        <div id="res-titulos" style="display:none;margin-top:10px"></div>
+      </div>
+      <!-- CAMPOS PRINCIPAIS -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="fg"><label class="fl">Projecto</label><select class="fi fi-sel" id="c-proj"><option value="">Projecto padrão</option></select></div>
+        <div class="fg"><label class="fl">Categoria <span class="req">*</span></label>
+          <select class="fi fi-sel" id="c-cat">
+            <option value="">Seleccione...</option>
+            <option value="politics">Política</option><option value="economy">Economia</option>
+            <option value="music">Música</option><option value="sport">Desporto</option>
+            <option value="culture">Cultura</option><option value="education">Educação</option>
+            <option value="technology">Tecnologia</option><option value="general">Geral</option>
+            <option value="curiosity">Curiosidades</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Título <span class="req">*</span></label><input type="text" class="fi" id="c-titulo" placeholder="Título impactante..."></div>
+      <div class="fg"><label class="fl">Texto da Notícia</label><textarea class="fi fi-area" id="c-texto" placeholder="Cole o texto completo..." rows="3"></textarea></div>
+
+      <!-- ASSISTENTE IA -->
+      <div class="cartao-sm" style="margin-bottom:16px">
+        <div style="font-size:.72rem;font-weight:700;color:var(--ou);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">🤖 Assistente de IA</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
+          <button class="btn b-sur b-sm" onclick="assistirIA('summarise')">📝 Resumir para IG</button>
+          <button class="btn b-sur b-sm" onclick="assistirIA('hashtags')">🏷 Hashtags</button>
+          <button class="btn b-sur b-sm" onclick="assistirIA('facebook')">📘 Para Facebook</button>
+          <button class="btn b-sur b-sm" onclick="assistirIA('viral')">🔥 Score Viral</button>
+        </div>
+        <div id="res-ia" style="display:none"></div>
+      </div>
+
+      <div class="fg"><label class="fl">Legenda Instagram</label><textarea class="fi fi-area" id="c-ig" placeholder="Gerada pela IA ou escreva..." rows="3"></textarea></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="fg"><label class="fl">Post Facebook</label><textarea class="fi fi-area" id="c-fb" placeholder="Versão mais completa..." rows="2"></textarea></div>
+        <div class="fg"><label class="fl">Threads</label><textarea class="fi fi-area" id="c-th" placeholder="Curto e directo..." rows="2"></textarea></div>
+      </div>
+      <div class="fg"><label class="fl">Hashtags</label><input type="text" class="fi" id="c-tags" placeholder="#Angola #Africa..."></div>
+      <div class="fg">
+        <label class="fl">URL da Imagem</label>
+        <input type="url" class="fi" id="c-img" placeholder="https://..." oninput="verImg(this.value)">
+        <div id="prev-img" style="display:none;margin-top:7px"><img id="el-img" style="width:100%;height:150px;object-fit:cover;border-radius:var(--r3);border:1px solid var(--brd)"></div>
+      </div>
+      <div class="fg"><label class="fl">Fonte</label><input type="text" class="fi" id="c-fonte" placeholder="Ex: Jornal de Angola..."></div>
+      <!-- REDES -->
+      <div class="fg">
+        <label class="fl">Publicar em</label>
+        <div style="display:flex;gap:7px;flex-wrap:wrap" id="c-redes">
+          <div class="r-btn on" data-r="ig"><span class="rede r-ig">IG</span>Instagram</div>
+          <div class="r-btn on" data-r="fb"><span class="rede r-fb">FB</span>Facebook</div>
+          <div class="r-btn" data-r="th"><span class="rede r-th">TH</span>Threads</div>
+          <div class="r-btn" data-r="tk"><span class="rede r-tk">TK</span>TikTok</div>
+          <div class="r-btn" data-r="wa"><span class="rede r-wa">WA</span>WhatsApp</div>
+          <div class="r-btn" data-r="li"><span class="rede r-li">LI</span>LinkedIn</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-top:10px">
+        <button class="btn b-ou b-full" onclick="guardarPost('preview')">🖼 Enviar para Prévia</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn b-sur b-sm" style="flex:1" onclick="guardarPost('draft')">💾 Rascunho</button>
+          <button class="btn b-ok b-sm" style="flex:1" onclick="guardarPost('validation')">→ Validação Directa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FONTES -->
+    <div class="ecra" id="ecra-fontes">
+      <div class="pg-header">
+        <div><div class="pg-titulo">Fontes</div><div class="pg-sub">Feeds e plataformas monitorizados continuamente</div></div>
+        <div class="pg-acoes">
+          <select class="fi fi-sel b-sm" id="f-filtro-proj" style="width:auto" onchange="renderizarFontes()"><option value="all">Todos os projectos</option></select>
+          <button class="btn b-ou b-sm" onclick="abrirModal('adicionar-fonte')">+ Adicionar</button>
+        </div>
+      </div>
+      <div class="balanca">
+        <div class="bal-t"><span>🇦🇴 Fontes Angolanas</span><span>🌍 Fontes Internacionais</span></div>
+        <div class="bal-p" style="margin:6px 0"><div class="bal-ao" id="bal-fontes" style="width:40%"></div></div>
+      </div>
+      <div id="lista-fontes"></div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="ecra" id="ecra-analytics">
+      <div class="pg-header">
+        <div><div class="pg-titulo">Analytics</div><div class="pg-sub">Desempenho da plataforma e das publicações</div></div>
+        <div class="pg-acoes"><select class="fi fi-sel b-sm" id="an-proj" style="width:auto" onchange="carregarAnalytics()"><option value="all">Todos os projectos</option></select></div>
+      </div>
+      <div class="g-stats">
+        <div class="stat" style="--cor:var(--ou)"><div class="stat-val" id="an-total">—</div><div class="stat-lbl">Posts Criados</div></div>
+        <div class="stat" style="--cor:#22c55e"><div class="stat-val" id="an-pub">—</div><div class="stat-lbl">Publicados</div></div>
+        <div class="stat" style="--cor:#ef4444"><div class="stat-val" id="an-rej">—</div><div class="stat-lbl">Rejeitados</div></div>
+        <div class="stat" style="--cor:#22d3c8"><div class="stat-val" id="an-taxa">—</div><div class="stat-lbl">Taxa Aprovação</div></div>
+      </div>
+      <div class="sec"><div class="sec-titulo">Posts por Categoria</div></div>
+      <div class="cartao"><div id="an-cats">A carregar...</div></div>
+      <div class="sec"><div class="sec-titulo">Melhores Horários · Angola (WAT)</div></div>
+      <div class="cartao">
+        <div class="barra-l"><div class="barra-r">08h–10h</div><div class="barra-p"><div class="barra-f" data-w="44" style="width:0%;background:var(--ou)"></div></div><div class="barra-v" style="color:var(--ou)">Bom</div></div>
+        <div class="barra-l"><div class="barra-r">12h–14h</div><div class="barra-p"><div class="barra-f" data-w="96" style="width:0%;background:var(--ou)"></div></div><div class="barra-v" style="color:var(--ou)">★ Pico</div></div>
+        <div class="barra-l"><div class="barra-r">17h–18h</div><div class="barra-p"><div class="barra-f" data-w="60" style="width:0%;background:var(--az3)"></div></div><div class="barra-v" style="color:var(--az3)">Médio</div></div>
+        <div class="barra-l"><div class="barra-r">19h–21h</div><div class="barra-p"><div class="barra-f" data-w="94" style="width:0%;background:var(--ou)"></div></div><div class="barra-v" style="color:var(--ou)">★ Pico</div></div>
+        <div class="barra-l"><div class="barra-r">22h+</div><div class="barra-p"><div class="barra-f" data-w="20" style="width:0%;background:var(--brd2)"></div></div><div class="barra-v" style="color:var(--tx3)">Baixo</div></div>
+      </div>
+      <div class="sec"><div class="sec-titulo">Uso de IA</div></div>
+      <div class="cartao" id="an-ia"></div>
+    </div>
+
+    <!-- DEFINIÇÕES -->
+    <div class="ecra" id="ecra-definicoes">
+      <div class="pg-header"><div><div class="pg-titulo">Definições</div><div class="pg-sub">Configuração completa da plataforma</div></div></div>
+
+      <!-- IA -->
+      <div class="def-sec">
+        <div class="def-sec-titulo">🤖 Motores de Inteligência Artificial</div>
+        <div class="ia-badge ia-off" id="ia-badge">A verificar estado da IA...</div>
+        <div style="height:14px"></div>
+        <div class="fg"><label class="fl">Chave API Gemini <span style="font-size:.62rem;color:var(--ou);font-weight:500">● Motor principal</span></label><input type="password" class="fi" id="def-gm" placeholder="AIzaSy..."><div class="dica">Google Gemini 1.5 Flash · Verificação de credibilidade, geração de conteúdo · <a href="https://aistudio.google.com/apikey" target="_blank">Obter chave →</a></div></div>
+        <div class="fg"><label class="fl">Chave API OpenAI (ChatGPT) <span style="font-size:.62rem;color:var(--tx3)">● Alternativa</span></label><input type="password" class="fi" id="def-oa" placeholder="sk-..."></div>
+        <div class="fg"><label class="fl">Chave API DeepSeek <span style="font-size:.62rem;color:var(--tx3)">● Alternativa</span></label><input type="password" class="fi" id="def-ds" placeholder="sk-..."><div class="dica">Sistema usa Gemini → ChatGPT → DeepSeek em cascata.</div></div>
+        <button class="btn b-ou b-sm b-full" onclick="guardarIA()">💾 Guardar Chaves de IA</button>
+      </div>
+
+      <!-- TELEGRAM -->
+      <div class="def-sec">
+        <div class="def-sec-titulo">📨 Notificações Telegram</div>
+        <div class="fg"><label class="fl">Token do Bot</label><input type="password" class="fi" id="def-tg-tok" placeholder="1234567890:AAF..."></div>
+        <div class="fg"><label class="fl">Chat ID</label><input type="text" class="fi" id="def-tg-chat" placeholder="-100123456789"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn b-ou b-sm" style="flex:1" onclick="guardarTelegram()">💾 Guardar</button>
+          <button class="btn b-tr b-sm" style="flex:1" onclick="testarTelegram()">📨 Testar</button>
+        </div>
+      </div>
+
+      <!-- APIS REDES SOCIAIS -->
+      <div class="def-sec">
+        <div class="def-sec-titulo">📱 APIs das Redes Sociais</div>
+        <div class="api-card"><div class="api-ic r-ig">IG</div><div style="flex:1"><div class="api-nome">Instagram Graph API</div><div class="api-status" id="api-ig"><span class="ponto p-off"></span>Não configurado</div></div><button class="btn b-sur b-xs" onclick="abrirModal('api','ig')">Configurar</button></div>
+        <div class="api-card"><div class="api-ic r-fb">FB</div><div style="flex:1"><div class="api-nome">Facebook Graph API</div><div class="api-status" id="api-fb"><span class="ponto p-off"></span>Não configurado</div></div><button class="btn b-sur b-xs" onclick="abrirModal('api','fb')">Configurar</button></div>
+        <div class="api-card"><div class="api-ic r-th">TH</div><div style="flex:1"><div class="api-nome">Threads API</div><div class="api-status" id="api-th"><span class="ponto p-off"></span>Não configurado</div></div><button class="btn b-sur b-xs" onclick="abrirModal('api','th')">Configurar</button></div>
+        <div class="api-card"><div class="api-ic r-li">LI</div><div style="flex:1"><div class="api-nome">LinkedIn API</div><div class="api-status"><span class="ponto p-av"></span>Em breve</div></div><button class="btn b-sur b-xs" disabled>Em breve</button></div>
+      </div>
+
+      <!-- AUTOMAÇÃO -->
+      <div class="def-sec">
+        <div class="def-sec-titulo">⚙ Automação</div>
+        <div class="tog-linha"><div class="tog-info"><div class="tog-nome">Descoberta automática</div><div class="tog-desc">Verificar fontes a cada 30 minutos</div></div><button class="tog" id="tog-auto" onclick="this.classList.toggle('on')"></button></div>
+        <div class="tog-linha"><div class="tog-info"><div class="tog-nome">Filtro de desinformação</div><div class="tog-desc">Descartar boatos, fofocas e conteúdo não verificado</div></div><button class="tog on" id="tog-filtro" onclick="this.classList.toggle('on')"></button></div>
+        <div class="tog-linha"><div class="tog-info"><div class="tog-nome">Notificações Telegram</div><div class="tog-desc">Alertar quando posts precisam de aprovação</div></div><button class="tog on" id="tog-telegram" onclick="this.classList.toggle('on')"></button></div>
+        <div style="margin-top:14px"><button class="btn b-ou b-sm b-full" onclick="guardarAutomacao()">💾 Guardar Automação</button></div>
+      </div>
+
+      <!-- SEGURANÇA -->
+      <div class="def-sec">
+        <div class="def-sec-titulo">🔐 Segurança</div>
+        <div class="fg"><label class="fl">Password Actual</label><input type="password" class="fi" id="seg-act" placeholder="Password actual"></div>
+        <div class="fg"><label class="fl">Nova Password</label><input type="password" class="fi" id="seg-nova" placeholder="Mínimo 6 caracteres"></div>
+        <button class="btn b-sur b-sm" onclick="alterarPassword()">Alterar Password</button>
+      </div>
+    </div>
+
+  </div><!-- /conteudo -->
+
+  <!-- NAV MOBILE -->
+  <nav class="nav-mob">
+    <button class="nm act" data-s="dashboard"  onclick="ir('dashboard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nm-t">Início</span></button>
+    <button class="nm" data-s="previa"          onclick="ir('previa',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="nm-t">Prévia</span><span class="nm-n" id="nm-prev" style="display:none">0</span></button>
+    <button class="nm" data-s="validacao"       onclick="ir('validacao',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg><span class="nm-t">Validar</span><span class="nm-n" id="nm-val" style="display:none">0</span></button>
+    <button class="nm" data-s="criar"           onclick="ir('criar',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="nm-t">Criar</span></button>
+    <button class="nm" data-s="definicoes"      onclick="ir('definicoes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span class="nm-t">Config</span></button>
+  </nav>
+
+  <button class="fab" onclick="ir('criar',null)">+</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-sob" id="modal" onclick="if(event.target===this)fecharModal()">
+  <div class="modal"><div class="modal-pull"></div><div id="modal-corpo"></div></div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts"></div>
+
+<script>
+// ════════════════════════════════════════════
+//  ESTADO
+// ════════════════════════════════════════════
+let POSTS=[], FONTES=[], STATS={}, UTILIZADOR=null, PROJECTOS=[], BIBLIOTECA=[];
+let PROJ_ACTIVO=null, FILTRO_CAT='todos';
+const el = id => document.getElementById(id);
+const CATS_PT  = {politics:'Política',economy:'Economia',music:'Música',sport:'Desporto',culture:'Cultura',education:'Educação',technology:'Tecnologia',general:'Geral',curiosity:'Curiosidades'};
+const CATS_CL  = {politics:'c-pol',economy:'c-eco',music:'c-mus',sport:'c-des',culture:'c-cul',education:'c-edu',technology:'c-tec',general:'c-ger',curiosity:'c-cur'};
+const CATS_IC  = {politics:'🏛',economy:'💰',music:'🎵',sport:'⚽',culture:'🎭',education:'📚',technology:'💻',general:'🌍',curiosity:'🔍'};
+const STATUS_PT= {preview:'Prévia',validation:'Validação',scheduled:'Agendado',published:'Publicado',rejected:'Rejeitado',draft:'Rascunho'};
+
+// ════════════════════════════════════════════
+//  API
+// ════════════════════════════════════════════
+async function api(m,r,b){
+  const tok=localStorage.getItem('sv_tok');
+  try{
+    const res=await fetch('/api'+r,{method:m,headers:{'Content-Type':'application/json',...(tok?{'Authorization':'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});
+    if(res.status===401){sair();return null;}
+    return await res.json();
+  }catch{notif('Erro de ligação','mau');return null;}
+}
+
+// ════════════════════════════════════════════
+//  ARRANQUE
+// ════════════════════════════════════════════
+window.addEventListener('load',async()=>{
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._pwa=e;const b=el('btn-pwa');if(b)b.style.display='flex';});
+  const tema=localStorage.getItem('sv_tema')||'escuro';
+  document.documentElement.setAttribute('data-tema',tema);
+  const tok=localStorage.getItem('sv_tok');
+  if(tok){const d=await api('GET','/auth/me');if(d?.user){UTILIZADOR=d.user;mostrarApp();return;}localStorage.removeItem('sv_tok');}
+});
+
+// ════════════════════════════════════════════
+//  AUTH
+// ════════════════════════════════════════════
+async function entrar(){
+  const u=el('l-u').value.trim(),p=el('l-p').value;
+  const err=el('l-erro'),btn=el('btn-entrar');
+  if(!u||!p){err.style.display='block';err.textContent='Preencha todos os campos.';return;}
+  btn.textContent='A entrar...';btn.disabled=true;
+  const d=await api('POST','/auth/login',{username:u,password:p});
+  btn.textContent='Entrar na plataforma';btn.disabled=false;
+  if(!d?.ok){err.style.display='block';err.textContent=d?.error||'Credenciais inválidas.';el('l-p').value='';return;}
+  localStorage.setItem('sv_tok',d.token);UTILIZADOR=d.user;
+  err.style.display='none';el('login').classList.add('sair');
+  setTimeout(mostrarApp,480);
+}
+
+function sair(){
+  localStorage.removeItem('sv_tok');UTILIZADOR=null;
+  el('app').classList.remove('activo');el('app').style.display='none';
+  el('login').style.display='flex';el('login').classList.remove('sair');
+  el('l-u').value='';el('l-p').value='';
+}
+
+async function mostrarApp(){
+  el('login').style.display='none';el('app').classList.add('activo');
+  const ini=(UTILIZADOR?.name||'SV').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const tpAv=el('tp-av');if(tpAv)tpAv.textContent=ini;
+  actualizarSaudacao();setInterval(actualizarSaudacao,60000);
+  await carregarTudo();verificarIA();
+}
+
+// ════════════════════════════════════════════
+//  TEMA
+// ════════════════════════════════════════════
+function alternarTema(){
+  const t=document.documentElement.getAttribute('data-tema')==='escuro'?'claro':'escuro';
+  document.documentElement.setAttribute('data-tema',t);
+  localStorage.setItem('sv_tema',t);
+}
+
+// ════════════════════════════════════════════
+//  DADOS
+// ════════════════════════════════════════════
+async function carregarTudo(){
+  const[pd,fd,prd,bd]=await Promise.all([
+    api('GET','/posts?limit=200'),
+    api('GET','/sources'),
+    api('GET','/projects'),
+    api('GET','/library')
+  ]);
+  if(pd?.posts){POSTS=pd.posts;STATS=pd.stats||{};}
+  if(fd?.sources)FONTES=fd.sources;
+  if(prd?.projects){PROJECTOS=prd.projects;actualizarSelectProjectos();}
+  if(bd?.items)BIBLIOTECA=bd.items;
+  if(PROJECTOS.length&&!PROJ_ACTIVO)PROJ_ACTIVO=PROJECTOS[0];
+  actualizarBLProject();
+  renderizarTudo();
+}
+
+function actualizarSelectProjectos(){
+  const opts=PROJECTOS.map(p=>`<option value="${p._id}">${p.icon||'🇦🇴'} ${p.name}</option>`).join('');
+  ['prev-proj','agen-proj','an-proj','c-proj','f-filtro-proj'].forEach(id=>{
+    const e=el(id);if(!e)return;
+    const cur=e.value;
+    if(e.id==='c-proj'){e.innerHTML='<option value="">Projecto padrão</option>'+opts;}
+    else{e.innerHTML='<option value="all">Todos os projectos</option>'+opts;}
+    if(cur)e.value=cur;
+  });
+}
+
+function actualizarBLProject(){
+  const p=PROJ_ACTIVO||PROJECTOS[0];
+  if(!p)return;
+  el('bl-proj-ic').textContent=p.icon||'🇦🇴';
+  el('bl-proj-nome').textContent=p.name||'—';
+}
+
+function renderizarTudo(){
+  renderizarStats();renderizarDashboard();renderizarPrevia();
+  renderizarValidacao();renderizarAgendados();renderizarFontes();
+  renderizarProjectos();renderizarBiblioteca();actualizarNotificacoes();
+}
+
+// ════════════════════════════════════════════
+//  NAVEGAÇÃO
+// ════════════════════════════════════════════
+async function ir(ecra,elem){
+  document.querySelectorAll('.ecra').forEach(e=>e.classList.remove('act'));
+  el('ecra-'+ecra)?.classList.add('act');
+  document.querySelectorAll('.bl-item,.nm').forEach(e=>e.classList.remove('act'));
+  if(elem)elem.classList.add('act');
+  document.querySelectorAll(`[data-ecra="${ecra}"],[data-s="${ecra}"]`).forEach(e=>e.classList.add('act'));
+  fecharBL();window.scrollTo(0,0);
+  if(['previa','validacao','agendados','biblioteca'].includes(ecra)){
+    const d=await api('GET','/posts?limit=200');
+    if(d?.posts){POSTS=d.posts;STATS=d.stats||{};}
+  }
+  if(ecra==='analytics')carregarAnalytics();
+  if(ecra==='definicoes'){verificarIA();carregarConfigs();}
+  if(ecra==='fontes')renderizarFontes();
+  if(ecra==='biblioteca'){const d=await api('GET','/library');if(d?.items)BIBLIOTECA=d.items;renderizarBiblioteca();}
+  renderizarTudo();
+  if(ecra==='analytics')setTimeout(animarBarras,300);
+}
+function abrirBL(){el('bl').classList.add('aberta');el('sob').classList.add('vis');}
+function fecharBL(){el('bl').classList.remove('aberta');el('sob').classList.remove('vis');}
+
+// ════════════════════════════════════════════
+//  SAUDAÇÃO
+// ════════════════════════════════════════════
+const MSGS={manha:['A manhã é sua. Que conteúdo vai definir hoje?','Angola está a acordar — o seu conteúdo também.','Novo dia, nova oportunidade de informar Angola.'],tarde:['Horário de pico a aproximar-se. Está pronto?','Boa tarde! A janela de ouro 12h–14h chegou.','A tarde chegou. O seu público está activo.'],noite:['Prime time das 19h. Alcance máximo disponível.','O pico das 19h chegou. Publique o melhor.','Boa noite! O seu público angolano está activo.'],madrugada:['A cidade dorme. O bom conteúdo nunca descansa.','Produtividade nocturna — Angola vai agradecer amanhã.','A trabalhar fora de horas? Dedicação total.']};
+function actualizarSaudacao(){
+  const h=new Date().getHours(),d=new Date();
+  const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const per=h<12?'manha':h<17?'tarde':h<22?'noite':'madrugada';
+  const pers=['🌅 Bom dia','☀️ Boa tarde','🌙 Boa noite','⭐ Boa madrugada'];
+  const ti=h<12?0:h<17?1:h<22?2:3;
+  el('h-periodo').textContent=pers[ti];
+  const ms=MSGS[per];el('h-msg').textContent=ms[Math.floor(Math.random()*ms.length)];
+  el('h-data').textContent=`${dias[d.getDay()]}, ${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;
+  const isPico=(h>=12&&h<14)||(h>=19&&h<21);
+  const pk=el('h-pico');
+  if(pk)pk.innerHTML=isPico?'<span class="pico-live">Horário de pico activo agora!</span>':`<span class="heroi-badge">⏰ Próx. pico: <strong>${h<12?'12h':'19h'}</strong></span>`;
+}
+
+// ════════════════════════════════════════════
+//  STATS
+// ════════════════════════════════════════════
+function renderizarStats(){
+  el('st-prev').textContent  =STATS.preview    ??'—';
+  el('st-val').textContent   =STATS.validation ??'—';
+  el('st-agen').textContent  =STATS.scheduled  ??'—';
+  el('st-pub').textContent   =STATS.published  ??'—';
+  el('st-fontes').textContent=FONTES.filter(f=>f.active).length||'—';
+  el('st-proj').textContent  =PROJECTOS.length||'—';
+}
+
+function actualizarNotificacoes(){
+  const p=STATS.preview||0,v=STATS.validation||0;
+  ['bl-n-prev','nm-prev'].forEach(id=>{const e=el(id);if(!e)return;e.style.display=p>0?'inline-flex':'none';e.textContent=p;});
+  ['bl-n-val','nm-val'].forEach(id=>{const e=el(id);if(!e)return;e.style.display=v>0?'inline-flex':'none';e.textContent=v;});
+  const tpp=el('tp-prev');if(tpp)tpp.style.display=p>0?'block':'none';
+  const tpv=el('tp-val');if(tpv)tpv.style.display=v>0?'block':'none';
+}
+
+// ════════════════════════════════════════════
+//  PROJECTOS
+// ════════════════════════════════════════════
+function renderizarProjectos(){
+  const el2=el('lista-projectos');if(!el2)return;
+  if(!PROJECTOS.length){el2.innerHTML='<div class="vazio"><span class="vazio-ic">📁</span><div class="vazio-t">Sem projectos</div><div class="vazio-d">Crie o seu primeiro projecto</div></div>';return;}
+  el2.innerHTML=PROJECTOS.map(p=>{
+    const id=p._id||p.id;
+    const s=p.stats||{};
+    const redes=(p.networks||['ig','fb']).map(r=>`<span class="rede r-${r}">${r.toUpperCase()}</span>`).join('');
+    return `<div class="proj-c${PROJ_ACTIVO?._id===id?' activo':''}">
+      <div class="proj-c-header">
+        <div><div class="proj-ic" style="background:${p.color||'var(--az)'}20">${p.icon||'🇦🇴'}</div></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn b-sur b-xs" onclick="abrirModal('editar-proj','${id}')">✏</button>
+          <button class="btn b-ou b-xs" onclick="definirProjActivo('${id}')">Activar</button>
+        </div>
+      </div>
+      <div class="proj-nome">${p.name}</div>
+      <div class="proj-desc">${p.description||'Sem descrição'}</div>
+      <div style="display:flex;gap:4px;margin-top:8px">${redes}</div>
+      <div class="proj-stats">
+        <div class="proj-stat"><div class="proj-stat-val">${s.total||0}</div><div class="proj-stat-lbl">Total</div></div>
+        <div class="proj-stat"><div class="proj-stat-val" style="color:var(--ou)">${s.preview||0}</div><div class="proj-stat-lbl">Prévia</div></div>
+        <div class="proj-stat"><div class="proj-stat-val" style="color:#22c55e">${s.published||0}</div><div class="proj-stat-lbl">Publicados</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function definirProjActivo(id){
+  PROJ_ACTIVO=PROJECTOS.find(p=>p._id===id)||PROJECTOS[0];
+  actualizarBLProject();renderizarProjectos();notif('✓ Projecto activo alterado','ok');
+}
+
+// ════════════════════════════════════════════
+//  DASHBOARD
+// ════════════════════════════════════════════
+function renderizarDashboard(){
+  el('pp1d').textContent=`${FONTES.filter(f=>f.active).length} fontes activas | ${PROJECTOS.length} projecto(s)`;
+  const rec=POSTS.filter(p=>p.status==='preview').slice(0,3);
+  const lst=el('dash-lista');if(!lst)return;
+  if(!rec.length){lst.innerHTML='<div class="vazio"><span class="vazio-ic">🖼</span><div class="vazio-t">Sem prévias recentes</div><div class="vazio-d">Execute o motor de descoberta para gerar posts automaticamente</div></div>';return;}
+  lst.innerHTML='<div class="g-posts">'+rec.map(p=>cartaoPost(p,true)).join('')+'</div>';
+}
+
+// ════════════════════════════════════════════
+//  PRÉVIA
+// ════════════════════════════════════════════
+function filtrarPrevia(elem,cat){
+  document.querySelectorAll('#tabs-prev .tab').forEach(t=>t.classList.remove('on'));
+  elem.classList.add('on');FILTRO_CAT=cat;renderizarPrevia();
+}
+function renderizarPrevia(){
+  let posts=POSTS.filter(p=>p.status==='preview');
+  const pp=el('prev-proj')?.value;
+  if(pp&&pp!=='all')posts=posts.filter(p=>p.project_id===pp);
+  if(FILTRO_CAT!=='todos')posts=posts.filter(p=>p.category===FILTRO_CAT);
+  const g=el('g-previa');if(!g)return;
+  if(!posts.length){g.innerHTML='<div style="grid-column:1/-1"><div class="vazio"><span class="vazio-ic">🖼</span><div class="vazio-t">Sem posts em prévia</div><div class="vazio-d">Clique em "Gerar Posts" para iniciar o motor de descoberta</div><button class="btn b-ou b-sm" style="margin-top:14px" onclick="executarDescoberta()">▶ Gerar Posts</button></div></div>';return;}
+  g.innerHTML=posts.map(p=>cartaoPost(p,false)).join('');
+}
+
+// ════════════════════════════════════════════
+//  CARTÃO POST
+// ════════════════════════════════════════════
+function cartaoPost(p,mini){
+  const cat=p.category||'general',id=p._id||p.id;
+  const img=p.image_url;
+  const redes=(p.networks||[]).map(r=>`<span class="rede r-${r}">${r.toUpperCase()}</span>`).join('');
+  return `<div class="post-c" id="pc-${id}" onclick="abrirModal('post','${id}')">
+    <div style="position:relative">
+      ${img?`<img class="post-img" src="${img}" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt="">`:'' }
+      <div class="post-ph" ${img?'style="display:none"':''}>${CATS_IC[cat]||'📰'}</div>
+      <div style="position:absolute;top:10px;left:10px"><span class="cat ${CATS_CL[cat]||'c-ger'}">${CATS_PT[cat]||'Geral'}</span></div>
+      ${(p.viral_score||0)>=75?`<div style="position:absolute;top:10px;right:10px;background:rgba(7,11,20,.85);backdrop-filter:blur(6px);border:1px solid rgba(197,160,89,.3);border-radius:20px;padding:2px 8px;font-size:.6rem;font-weight:700;color:var(--ou)">🔥 ${p.viral_score}</div>`:''}
+      ${p.origin==='angola'?`<div style="position:absolute;bottom:10px;right:10px;font-size:.9rem">🇦🇴</div>`:''}
+    </div>
+    <div class="post-corpo">
+      <div class="post-titulo">${p.title||'Sem título'}</div>
+      <div class="post-leg">${p.caption_ig||''}</div>
+    </div>
+    ${!mini?`<div class="post-rodape">
+      <div style="display:flex;gap:4px;align-items:center">
+        <span style="font-size:.65rem;color:var(--tx3)">✓${p.cred_score||0}%</span>
+        <span style="display:flex;gap:2px">${redes}</span>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="btn b-mau b-xs" onclick="event.stopPropagation();rejeitarPost('${id}')">✕</button>
+        <button class="btn b-ok b-xs" onclick="event.stopPropagation();aprovarPost('${id}')">✓</button>
+      </div>
+    </div>`:''}
+  </div>`;
+}
+
+// ════════════════════════════════════════════
+//  VALIDAÇÃO (lado a lado)
+// ════════════════════════════════════════════
+function renderizarValidacao(){
+  const posts=POSTS.filter(p=>p.status==='validation');
+  const lst=el('val-lista');if(!lst)return;
+  const sub=el('val-sub');if(sub)sub.textContent=posts.length?`${posts.length} post(s) aguardam aprovação`:'Painel editorial';
+  if(!posts.length){lst.innerHTML='<div class="vazio"><span class="vazio-ic">✅</span><div class="vazio-t">Tudo em dia!</div><div class="vazio-d">Sem posts pendentes de aprovação.</div></div>';return;}
+  lst.innerHTML=posts.map(p=>{
+    const cat=p.category||'general',id=p._id||p.id;
+    const img=p.image_url;
+    const redes=(p.networks||[]).map(r=>`<span class="rede r-${r}">${r.toUpperCase()}</span>`).join('');
+    const credCor=p.cred_score>=70?'#22c55e':'#f59e0b';
+    return `<div class="val-cartao-wrap" id="vc-${id}">
+      <div style="padding:14px 14px 10px;border-bottom:1px solid var(--brd);display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="cat ${CATS_CL[cat]||'c-ger'}">${CATS_PT[cat]||'Geral'}</span>
+        <span class="past p-val">Validação</span>
+        ${p.cred_score?`<span style="font-size:.62rem;padding:2px 7px;border-radius:20px;background:${credCor}20;color:${credCor};border:1px solid ${credCor}30">✓ ${p.cred_score}%</span>`:''}
+        ${(p.viral_score||0)>=75?`<span style="font-size:.62rem;padding:2px 7px;border-radius:20px;background:rgba(197,160,89,.1);color:var(--ou);border:1px solid rgba(197,160,89,.2)">🔥 Viral ${p.viral_score}</span>`:''}
+        ${p.origin==='angola'?'<span style="font-size:.67rem">🇦🇴 Angola</span>':'<span style="font-size:.67rem">🌍 Internacional</span>'}
+        <div style="display:flex;gap:3px;margin-left:auto">${redes}</div>
+      </div>
+      <div class="val-grid">
+        <div class="val-lado val-original">
+          <div class="val-lado-titulo">📰 Fonte Original</div>
+          ${img?`<img src="${img}" style="width:100%;height:130px;object-fit:cover;border-radius:var(--r3);margin-bottom:9px;border:1px solid var(--brd)">`:''}
+          <div style="font-size:.8rem;font-weight:600;color:var(--tx);margin-bottom:5px">${p.title_original||p.title||'—'}</div>
+          <div style="font-size:.7rem;color:var(--tx3)">📎 ${p.source||'—'}</div>
+          ${p.source_url?`<a href="${p.source_url}" target="_blank" style="font-size:.67rem;color:var(--ou);display:block;margin-top:3px">Ver original →</a>`:''}
+        </div>
+        <div class="val-lado val-gerado">
+          <div class="val-lado-titulo">🤖 Gerado pela IA <span style="color:var(--ou);font-weight:400">${p.ai_used||''}</span></div>
+          <div style="font-family:'Fraunces',serif;font-size:.92rem;color:var(--tx);line-height:1.35;margin-bottom:7px">${p.title||'Sem título'}</div>
+          <div style="font-size:.72rem;color:var(--tx3);line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${p.caption_ig||''}</div>
+        </div>
+      </div>
+      <div class="val-acoes">
+        <button class="btn b-sur b-sm" onclick="abrirModal('editar','${id}')">✏ Editar</button>
+        <button class="btn b-av b-sm" onclick="abrirModal('post','${id}')">👁 Detalhes</button>
+        <button class="btn b-mau b-sm" onclick="rejeitarPost('${id}')">✕ Rejeitar</button>
+        <button class="btn b-ok b-sm" style="margin-left:auto" onclick="aprovarPost('${id}')">✓ Aprovar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════
+//  AGENDADOS (Calendário)
+// ════════════════════════════════════════════
+function renderizarAgendados(){
+  let posts=POSTS.filter(p=>p.status==='scheduled').sort((a,b)=>(a.scheduled_at||'').localeCompare(b.scheduled_at||''));
+  const pp=el('agen-proj')?.value;if(pp&&pp!=='all')posts=posts.filter(p=>p.project_id===pp);
+  const lst=el('cal-lista');if(!lst)return;
+  const ao=posts.filter(p=>p.origin==='angola').length;
+  const tot=posts.length;
+  const pct=tot>0?Math.round(ao/tot*100):40;
+  const ba=el('bal-ao');if(ba)ba.style.width=pct+'%';
+  if(el('bal-ao-pct'))el('bal-ao-pct').textContent=pct+'%';
+  if(el('bal-in-pct'))el('bal-in-pct').textContent=(100-pct)+'%';
+  if(!posts.length){lst.innerHTML='<div class="vazio"><span class="vazio-ic">📅</span><div class="vazio-d">Sem publicações agendadas</div></div>';return;}
+  lst.innerHTML=posts.map(p=>{
+    const cat=p.category||'general',id=p._id||p.id;
+    const hora=p.scheduled_at?new Date(p.scheduled_at).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}):'—';
+    const data=p.scheduled_at?new Date(p.scheduled_at).toLocaleDateString('pt-PT',{day:'2-digit',month:'short'}):'—';
+    const redes=(p.networks||[]).map(r=>`<span class="rede r-${r}">${r.toUpperCase()}</span>`).join('');
+    return `<div class="cal-item">
+      <div class="cal-hora"><div class="cal-hora-h">${hora.split(':')[0]}</div><div class="cal-hora-m">:${hora.split(':')[1]||'00'}</div><div style="font-size:.52rem;color:var(--tx3);margin-top:2px">${data}</div></div>
+      <div class="cal-info">
+        <div style="display:flex;gap:5px;margin-bottom:4px;flex-wrap:wrap"><span class="cat ${CATS_CL[cat]||'c-ger'}">${CATS_PT[cat]||'Geral'}</span><span>${p.origin==='angola'?'🇦🇴':'🌍'}</span><div style="display:flex;gap:2px">${redes}</div></div>
+        <div class="cal-info-titulo">${p.title||'Sem título'}</div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn b-av b-xs" onclick="publicarAgora('${id}')">🚀 Publicar agora</button>
+          <button class="btn b-mau b-xs" onclick="cancelarPost('${id}')">Cancelar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════
+//  BIBLIOTECA
+// ════════════════════════════════════════════
+function renderizarBiblioteca(filtro){
+  const g=el('g-bib');if(!g)return;
+  let items=BIBLIOTECA;
+  if(filtro){const f=filtro.toLowerCase();items=items.filter(i=>(i.title||'').toLowerCase().includes(f)||(i.source||'').toLowerCase().includes(f));}
+  if(!items.length){g.innerHTML='<div style="grid-column:1/-1"><div class="vazio"><span class="vazio-ic">📚</span><div class="vazio-t">Biblioteca vazia</div><div class="vazio-d">Os posts publicados aparecerão aqui</div></div></div>';return;}
+  g.innerHTML=items.map(i=>{
+    const cat=i.category||'general';
+    const img=i.image_url;
+    const data=i.published_at?new Date(i.published_at).toLocaleDateString('pt-PT',{day:'2-digit',month:'short',year:'numeric'}):'—';
+    const redes=(i.networks||[]).map(r=>`<span class="rede r-${r}">${r.toUpperCase()}</span>`).join('');
+    return `<div class="post-c">
+      ${img?`<img class="post-img" src="${img}" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt="">`:''}
+      <div class="post-ph" ${img?'style="display:none"':''}>${CATS_IC[cat]||'📰'}</div>
+      <div style="position:absolute;top:10px;left:10px"><span class="cat ${CATS_CL[cat]||'c-ger'}">${CATS_PT[cat]||'Geral'}</span></div>
+      <div class="post-corpo">
+        <div class="post-titulo">${i.title||'Sem título'}</div>
+        <div style="font-size:.67rem;color:var(--tx3);display:flex;justify-content:space-between;margin-top:6px">
+          <span>📅 ${data}</span>
+          <div style="display:flex;gap:2px">${redes}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function pesquisarBiblioteca(){renderizarBiblioteca(el('bib-pesq')?.value);}
+
+// ════════════════════════════════════════════
+//  FONTES
+// ════════════════════════════════════════════
+function renderizarFontes(){
+  const lst=el('lista-fontes');if(!lst)return;
+  let fontes=FONTES;
+  const fp=el('f-filtro-proj')?.value;
+  if(fp&&fp!=='all')fontes=fontes.filter(f=>f.project_id===fp);
+  if(!fontes.length){lst.innerHTML='<div style="text-align:center;padding:24px;color:var(--tx3);font-size:.77rem">Sem fontes configuradas</div>';return;}
+  const ao=fontes.filter(f=>f.origin==='angola').length;
+  const bfEl=el('bal-fontes');if(bfEl)bfEl.style.width=(fontes.length>0?Math.round(ao/fontes.length*100):40)+'%';
+  lst.innerHTML=fontes.map(f=>{
+    const id=f._id||f.id;
+    return `<div class="cartao" style="padding:13px;display:flex;align-items:center;gap:11px">
+      <div style="font-size:1.3rem;flex-shrink:0">${f.origin==='angola'?'🇦🇴':'🌍'}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:.82rem;font-weight:600;color:var(--tx)">${f.name}</div>
+        <div style="font-size:.66rem;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${f.url}</div>
+        <div style="display:flex;gap:5px;margin-top:3px"><span class="cat ${CATS_CL[f.category||'general']}">${CATS_PT[f.category||'general']||'Geral'}</span><span style="font-size:.62rem;color:var(--tx3)">cada ${f.frequency||30}min</span></div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
+        <button class="tog ${f.active?'on':''}" onclick="alternarFonte('${id}')"></button>
+        <button class="btn b-mau b-xs" onclick="removerFonte('${id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════
+//  ACÇÕES POSTS
+// ════════════════════════════════════════════
+async function aprovarPost(id,s){
+  const r=await api('PATCH',`/posts/${id}/approve`);if(!r?.ok)return;
+  const p=POSTS.find(x=>x._id===id||x.id===id);if(p)p.status='scheduled';
+  if(!s){removerCard('pc-'+id);removerCard('vc-'+id);setTimeout(()=>{renderizarTudo();notif('✓ Post aprovado!','ok');},300);}
+}
+async function rejeitarPost(id,s){
+  const r=await api('PATCH',`/posts/${id}/reject`);if(!r?.ok)return;
+  const p=POSTS.find(x=>x._id===id||x.id===id);if(p)p.status='rejected';
+  if(!s){removerCard('pc-'+id);removerCard('vc-'+id);setTimeout(()=>{renderizarTudo();notif('Post rejeitado','info');},300);}
+}
+async function publicarAgora(id){
+  notif('🚀 A publicar...','info');
+  const r=await api('POST',`/posts/${id}/publish-now`);
+  if(r?.ok){const p=POSTS.find(x=>x._id===id||x.id===id);if(p)p.status='published';renderizarTudo();notif('🚀 Publicado!','ok');fecharModal();}
+  else notif(r?.error||'Erro ao publicar','mau');
+}
+async function cancelarPost(id){
+  await api('PUT',`/posts/${id}`,{status:'draft'});
+  const p=POSTS.find(x=>x._id===id||x.id===id);if(p)p.status='draft';
+  renderizarTudo();notif('Publicação cancelada','info');
+}
+function removerCard(id){
+  const e=document.getElementById(id);if(!e)return;
+  e.style.transition='all .3s';e.style.opacity='0';e.style.transform='scale(.95)';
+  setTimeout(()=>e.remove(),300);
+}
+
+// ════════════════════════════════════════════
+//  DESCOBERTA
+// ════════════════════════════════════════════
+async function executarDescoberta(){
+  const btn=el('btn-disc');
+  if(btn){btn.disabled=true;btn.classList.add('spin');btn.textContent='A descobrir...';}
+  notif('🔍 Motor de descoberta activo. Posts aparecem em 1-2 minutos...','info');
+  setPP(2,'activo','A verificar credibilidade com IA...');
+  const r=await api('POST','/discovery/run');
+  if(!r?.ok){if(btn){btn.disabled=false;btn.classList.remove('spin');btn.textContent='▶ Descobrir Agora';}return;}
+  setPP(2,'feito','Credibilidade verificada');
+  setPP(3,'activo','A gerar conteúdo optimizado para cada rede...');
+  setTimeout(async()=>{
+    await carregarTudo();
+    setPP(3,'feito','Conteúdo gerado com sucesso');
+    setPP(4,'feito',`${STATS.preview||0} posts prontos para validação`);
+    const dl=el('disc-ultima');if(dl)dl.textContent=new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+    if(btn){btn.disabled=false;btn.classList.remove('spin');btn.textContent='▶ Descobrir Agora';}
+    const n=STATS.preview||0;
+    notif(n>0?`✓ ${n} posts prontos em prévia!`:'Descoberta concluída — sem novos posts',n>0?'ouro':'info');
+    if(n>0)setTimeout(()=>ir('previa',null),1500);
+  },32000);
+}
+function setPP(n,est,txt){
+  const pp=el('pp'+n),pd=el('pp'+n+'d');
+  if(pp){pp.className='pp '+est;if(est==='feito')pp.textContent='✓';}
+  if(pd)pd.textContent=txt;
+}
+
+// ════════════════════════════════════════════
+//  CRIAR POST
+// ════════════════════════════════════════════
+async function guardarPost(accao){
+  const titulo=el('c-titulo').value.trim();
+  if(!titulo){notif('⚠ Título é obrigatório','mau');return;}
+  const redes=[...document.querySelectorAll('#c-redes .r-btn.on')].map(r=>r.dataset.r);
+  const status=accao==='preview'?'preview':accao==='draft'?'draft':'validation';
+  const r=await api('POST','/posts',{
+    title:titulo,caption_ig:el('c-ig').value,caption_fb:el('c-fb').value,
+    caption_threads:el('c-th').value,image_url:el('c-img').value,
+    category:el('c-cat').value||'general',source:el('c-fonte').value,
+    hashtags:el('c-tags').value,networks:redes.length?redes:['ig','fb'],
+    project_id:el('c-proj').value||null,status
+  });
+  if(!r?.ok){notif(r?.error||'Erro ao guardar','mau');return;}
+  POSTS.unshift(r.post);
+  ['c-titulo','c-ig','c-fb','c-th','c-img','c-fonte','c-tags','c-texto','c-viral-in'].forEach(id=>{const e=el(id);if(e)e.value='';});
+  el('prev-img').style.display='none';
+  ['res-titulos','res-ia'].forEach(id=>{const e=el(id);if(e)e.style.display='none';});
+  renderizarTudo();
+  const msgs={preview:'🖼 Enviado para prévia!',draft:'💾 Rascunho guardado!',validation:'✓ Enviado para validação!'};
+  notif(msgs[status],'ok');
+  setTimeout(()=>ir(accao==='preview'?'previa':accao==='draft'?'dashboard':'validacao',null),1200);
+}
+
+// ════════════════════════════════════════════
+//  IA
+// ════════════════════════════════════════════
+async function gerarTitulos(){
+  const in2=el('c-viral-in').value.trim();
+  if(!in2){notif('⚠ Introduza a notícia ou palavras-chave','mau');return;}
+  const btn=el('btn-titulos'),res=el('res-titulos');
+  btn.disabled=true;btn.classList.add('spin');
+  res.style.display='block';
+  res.innerHTML='<div style="padding:10px;background:var(--sur2);border-radius:var(--r3);font-size:.75rem;color:var(--tx3)">🤖 A gerar títulos virais...</div>';
+  const r=await api('POST','/ai/titles',{text:in2,category:el('c-viral-cat').value});
+  if(r?.titles){
+    res.innerHTML=`<div style="font-size:.67rem;color:var(--tx3);margin-bottom:8px">IA: <strong style="color:var(--ou)">${r.ai_used||'—'}</strong> · Clique para seleccionar:</div>`+
+    r.titles.map((t,i)=>`<div onclick="selTitulo(this,'${(t.title||'').replace(/'/g,"\\'")}\')" style="background:var(--sur2);border:1px solid var(--brd);border-radius:var(--r3);padding:9px 12px;margin-bottom:5px;cursor:pointer;transition:all .15s;display:flex;gap:8px;align-items:flex-start">
+      <div style="font-family:'Fraunces',serif;font-size:.9rem;color:var(--ou);flex-shrink:0">${i+1}</div>
+      <div><div style="font-size:.81rem;font-weight:500;color:var(--tx);line-height:1.35">${t.title||''}</div><div style="font-size:.6rem;color:var(--tx3);margin-top:2px">[${t.type||''}]</div></div>
+    </div>`).join('');
+  }else{res.innerHTML=`<div class="caixa-ia"><div class="ci-titulo">⚠ Erro</div><div class="ci-corpo">${r?.error||'Configure uma chave de IA em Definições.'}</div></div>`;}
+  btn.disabled=false;btn.classList.remove('spin');btn.textContent='⚡ Gerar Títulos';
+}
+function selTitulo(elem,t){
+  document.querySelectorAll('#res-titulos [onclick]').forEach(x=>x.style.borderColor='var(--brd)');
+  elem.style.borderColor='var(--ou)';el('c-titulo').value=t;notif('Título seleccionado ✓','ok');
+}
+async function assistirIA(tipo){
+  const texto=el('c-texto').value.trim(),titulo=el('c-titulo').value.trim();
+  const res=el('res-ia');res.style.display='block';
+  res.innerHTML='<div style="padding:10px;background:var(--sur2);border-radius:var(--r3);font-size:.75rem;color:var(--tx3)">🤖 A processar...</div>';
+  const r=await api('POST','/ai/assist',{type:tipo,text:texto,title:titulo});
+  if(!r?.ok){res.innerHTML=`<div class="caixa-ia"><div class="ci-titulo" style="color:#ef4444">⚠ Erro</div><div class="ci-corpo">${r?.error||'Configure uma API key nas Definições.'}</div></div>`;return;}
+  let c=r.result;
+  try{if(tipo==='hashtags'){const p=JSON.parse(c);c=(p.hashtags||[]).join(' ');}if(tipo==='viral'){const p=JSON.parse(c);c=`Score: ${p.score}/100\n\n${p.reason||''}\n\nSugestões:\n${(p.suggestions||[]).join('\n')}`;}
+  }catch{}
+  if(tipo==='summarise'||tipo==='instagram')el('c-ig').value=c;
+  if(tipo==='hashtags'){const h=el('c-tags');h.value=(h.value?h.value+' ':'')+c;}
+  if(tipo==='facebook')el('c-fb').value=c;
+  res.innerHTML=`<div class="caixa-ia"><div class="ci-titulo">✓ ${r.ai_used||'IA'}</div><div class="ci-corpo">${c}</div></div>`;
+}
+function verImg(url){
+  const p=el('prev-img'),e=el('el-img');
+  if(!url||!p||!e){if(p)p.style.display='none';return;}
+  e.src=url;e.onload=()=>p.style.display='block';e.onerror=()=>p.style.display='none';
+}
+
+// ════════════════════════════════════════════
+//  FONTES ACÇÕES
+// ════════════════════════════════════════════
+async function alternarFonte(id){
+  const r=await api('PATCH',`/sources/${id}/toggle`);
+  if(r?.ok!==undefined){const f=FONTES.find(x=>x._id===id||x.id===id);if(f)f.active=r.active;renderizarFontes();}
+}
+async function removerFonte(id){
+  if(!confirm('Remover esta fonte?'))return;
+  await api('DELETE',`/sources/${id}`);
+  FONTES=FONTES.filter(f=>f._id!==id&&f.id!==id);renderizarFontes();notif('Fonte removida','info');
+}
+async function adicionarFonte(){
+  const nome=el('f-nome')?.value.trim(),url=el('f-url')?.value.trim();
+  if(!nome||!url){notif('⚠ Nome e URL obrigatórios','mau');return;}
+  const r=await api('POST','/sources',{name:nome,url,type:el('f-tipo')?.value||'rss',category:el('f-cat')?.value||'general',origin:el('f-orig')?.value||'international',frequency:parseInt(el('f-freq')?.value)||30,project_id:el('f-proj-s')?.value||null});
+  if(r?.ok){FONTES.push({...r.source,active:true});renderizarFontes();fecharModal();notif('✓ Fonte adicionada!','ok');}
+  else notif(r?.error||'Erro','mau');
+}
+
+// ════════════════════════════════════════════
+//  ANALYTICS
+// ════════════════════════════════════════════
+async function carregarAnalytics(){
+  const proj=el('an-proj')?.value||'all';
+  const r=await api('GET',`/analytics?project=${proj}`);
+  if(!r?.ok)return;
+  el('an-total').textContent=r.total||0;
+  el('an-pub').textContent=r.published||0;
+  el('an-rej').textContent=r.rejected||0;
+  el('an-taxa').textContent=(r.approval_rate||0)+'%';
+  if(r.by_category?.length){
+    const max=Math.max(...r.by_category.map(x=>x.count),1);
+    el('an-cats').innerHTML=r.by_category.slice(0,8).map(x=>{
+      const pct=Math.round(x.count/max*100);
+      return `<div class="barra-l"><div class="barra-r"><span class="cat ${CATS_CL[x.category]||'c-ger'}" style="font-size:.57rem">${CATS_PT[x.category]||x.category}</span></div><div class="barra-p"><div class="barra-f" data-w="${pct}" style="width:${pct}%;background:var(--ou)"></div></div><div class="barra-v" style="color:var(--ou)">${x.count}</div></div>`;
+    }).join('');
+  }
+  if(r.by_ai?.length){
+    el('an-ia').innerHTML=r.by_ai.map(a=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--brd);font-size:.78rem"><span style="font-weight:600">${a.ai}</span><span style="color:var(--ou)">${a.count} posts</span></div>`).join('');
+  }else{el('an-ia').innerHTML='<div style="color:var(--tx3);font-size:.77rem">Sem dados de IA ainda.</div>';}
+  setTimeout(animarBarras,200);
+}
+function animarBarras(){document.querySelectorAll('.barra-f[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');}
+
+// ════════════════════════════════════════════
+//  DEFINIÇÕES
+// ════════════════════════════════════════════
+async function verificarIA(){
+  const r=await api('GET','/ai/status');
+  const pbl=el('p-ia-bl'),tbl=el('t-ia-bl'),badge=el('ia-badge');
+  if(r?.available){
+    if(pbl)pbl.className='ponto p-ok';
+    if(tbl)tbl.textContent=`IA: ${r.primary}`;
+    if(badge){badge.className='ia-badge ia-ok';badge.innerHTML=`✅ <strong>${r.primary}</strong> activo${r.gemini&&r.openai?' · Gemini + ChatGPT':''}${r.deepseek?' · DeepSeek disponível':''}`;}
+  }else{
+    if(pbl)pbl.className='ponto p-off';
+    if(tbl)tbl.textContent='IA: Não configurado';
+    if(badge){badge.className='ia-badge ia-off';badge.innerHTML='Nenhuma IA configurada. Adicione uma chave API abaixo.';}
+  }
+}
+async function carregarConfigs(){
+  const r=await api('GET','/settings');if(!r?.ok)return;
+  const s=r.settings||{};
+  if(s.GEMINI_API_KEY)  el('def-gm').value=s.GEMINI_API_KEY;
+  if(s.OPENAI_API_KEY)  el('def-oa').value=s.OPENAI_API_KEY;
+  if(s.DEEPSEEK_API_KEY)el('def-ds').value=s.DEEPSEEK_API_KEY;
+  if(s.TELEGRAM_BOT_TOKEN)el('def-tg-tok').value=s.TELEGRAM_BOT_TOKEN;
+  if(s.TELEGRAM_CHAT_ID)  el('def-tg-chat').value=s.TELEGRAM_CHAT_ID;
+  if(s.AUTO_DISCOVERY==='true')el('tog-auto')?.classList.add('on');
+}
+async function guardarIA(){
+  const payload={};
+  const gm=el('def-gm').value,oa=el('def-oa').value,ds=el('def-ds').value;
+  if(gm&&!gm.includes('••'))payload.GEMINI_API_KEY=gm;
+  if(oa&&!oa.includes('••'))payload.OPENAI_API_KEY=oa;
+  if(ds&&!ds.includes('••'))payload.DEEPSEEK_API_KEY=ds;
+  if(!Object.keys(payload).length){notif('⚠ Introduza pelo menos uma chave','mau');return;}
+  const r=await api('POST','/settings',payload);
+  if(r?.ok){notif('✓ Chaves de IA guardadas!','ok');setTimeout(verificarIA,500);}
+  else notif(r?.error||'Erro ao guardar','mau');
+}
+async function guardarTelegram(){
+  const payload={};
+  const tok=el('def-tg-tok').value,chat=el('def-tg-chat').value;
+  if(tok&&!tok.includes('••'))payload.TELEGRAM_BOT_TOKEN=tok;
+  if(chat&&!chat.includes('••'))payload.TELEGRAM_CHAT_ID=chat;
+  if(!Object.keys(payload).length){notif('⚠ Introduza token e chat ID','mau');return;}
+  const r=await api('POST','/settings',payload);
+  if(r?.ok){notif('✓ Telegram guardado!','ok');}else notif('Erro','mau');
+}
+async function testarTelegram(){
+  notif('A enviar notificação...','info');
+  const r=await api('POST','/telegram/test');
+  if(r?.ok)notif(r.message||'✓ Notificação enviada!','ok');else notif('⚠ '+(r?.error||'Verifique o token e chat ID'),'mau');
+}
+async function guardarAutomacao(){
+  const r=await api('POST','/settings',{AUTO_DISCOVERY:el('tog-auto')?.classList.contains('on')?'true':'false',FILTER_MISINFORMATION:el('tog-filtro')?.classList.contains('on')?'true':'false'});
+  if(r?.ok)notif('✓ Automação guardada!','ok');
+}
+async function alterarPassword(){
+  const act=el('seg-act').value,nova=el('seg-nova').value;
+  if(!act||!nova){notif('⚠ Preencha ambos os campos','mau');return;}
+  if(nova.length<6){notif('⚠ Mínimo 6 caracteres','mau');return;}
+  const r=await api('POST','/auth/change-password',{current:act,newPassword:nova});
+  if(r?.ok){el('seg-act').value='';el('seg-nova').value='';notif('✓ Password alterada!','ok');}
+  else notif('⚠ '+(r?.error||'Erro'),'mau');
+}
+
+// ════════════════════════════════════════════
+//  MODAIS
+// ════════════════════════════════════════════
+function abrirModal(tipo,dados){
+  let html='';
+  if(tipo==='post'){
+    const p=POSTS.find(x=>x._id===dados||x.id===dados);
+    if(!p)return;
+    const cat=p.category||'general',id=p._id||p.id;
+    const redes=(p.networks||[]).map(r=>`<span class="rede r-${r}">${r.toUpperCase()}</span>`).join('');
+    const credCor=p.cred_score>=70?'#22c55e':'#f59e0b';
+    html=`<div class="modal-titulo">${p.title||'Post'}</div>
+    <div class="modal-sub">IA: ${p.ai_used||'—'} · Credibilidade: <span style="color:${credCor}">${p.cred_score||0}%</span> · Viral: ${p.viral_score||0}</div>
+    ${p.image_url?`<img src="${p.image_url}" style="width:100%;height:180px;object-fit:cover;border-radius:var(--r3);margin-bottom:12px">`:''}
+    <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+      <span class="cat ${CATS_CL[cat]||'c-ger'}">${CATS_PT[cat]||'Geral'}</span>
+      <span class="past p-${p.status||'rasc'}">${STATUS_PT[p.status]||p.status}</span>
+      <span>${p.origin==='angola'?'🇦🇴 Angola':'🌍 Internacional'}</span>${redes}
+    </div>
+    ${p.caption_ig?`<div class="caixa-ia"><div class="ci-titulo">📸 Instagram</div><div class="ci-corpo">${p.caption_ig}</div></div>`:''}
+    ${p.caption_fb?`<div class="caixa-ia" style="margin-top:8px"><div class="ci-titulo">📘 Facebook</div><div class="ci-corpo">${p.caption_fb}</div></div>`:''}
+    ${p.hashtags?`<div style="font-size:.7rem;color:#22d3c8;margin-top:8px">${p.hashtags}</div>`:''}
+    ${p.source_url?`<div style="margin-top:6px"><a href="${p.source_url}" target="_blank" style="font-size:.67rem">Ver fonte original →</a></div>`:''}
+    <div class="modal-acoes">
+      ${['preview','validation','scheduled'].includes(p.status)?`<button class="btn b-mau" onclick="rejeitarPost('${id}');fecharModal()">✕ Rejeitar</button>`:''}
+      ${p.status!=='published'?`<button class="btn b-av" onclick="abrirModal('editar','${id}')">✏ Editar</button>`:''}
+      ${p.status==='scheduled'?`<button class="btn b-ou" onclick="publicarAgora('${id}')">🚀 Publicar</button>`:''}
+      ${['preview','validation'].includes(p.status)?`<button class="btn b-ok" onclick="aprovarPost('${id}');fecharModal()">✓ Aprovar</button>`:''}
+      <button class="btn b-sur" onclick="fecharModal()">Fechar</button>
+    </div>`;
+  }
+  else if(tipo==='editar'){
+    const p=POSTS.find(x=>x._id===dados||x.id===dados);if(!p)return;
+    const id=p._id||p.id;
+    html=`<div class="modal-titulo">Editar Post</div>
+    <div class="fg"><label class="fl">Título</label><input type="text" class="fi" id="e-titulo" value="${(p.title||'').replace(/"/g,'&quot;')}"></div>
+    <div class="fg"><label class="fl">Legenda Instagram</label><textarea class="fi fi-area" id="e-ig" rows="3">${p.caption_ig||''}</textarea></div>
+    <div class="fg"><label class="fl">Post Facebook</label><textarea class="fi fi-area" id="e-fb" rows="2">${p.caption_fb||''}</textarea></div>
+    <div class="fg"><label class="fl">URL da Imagem</label><input type="text" class="fi" id="e-img" value="${p.image_url||''}"></div>
+    <div class="modal-acoes">
+      <button class="btn b-sur" onclick="fecharModal()">Cancelar</button>
+      <button class="btn b-ou" onclick="guardarEdicao('${id}')">💾 Guardar</button>
+    </div>`;
+  }
+  else if(tipo==='adicionar-fonte'){
+    const projOpts=PROJECTOS.map(p=>`<option value="${p._id}">${p.icon||'🇦🇴'} ${p.name}</option>`).join('');
+    html=`<div class="modal-titulo">Adicionar Fonte</div>
+    <div class="fg"><label class="fl">Nome <span class="req">*</span></label><input type="text" class="fi" id="f-nome" placeholder="Ex: Jornal de Angola"></div>
+    <div class="fg"><label class="fl">URL do Feed / Website <span class="req">*</span></label><input type="url" class="fi" id="f-url" placeholder="https://..."></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg"><label class="fl">Tipo</label><select class="fi fi-sel" id="f-tipo"><option value="rss">RSS Feed</option><option value="web">Website</option></select></div>
+      <div class="fg"><label class="fl">Categoria</label><select class="fi fi-sel" id="f-cat"><option value="general">Geral</option><option value="politics">Política</option><option value="economy">Economia</option><option value="music">Música</option><option value="sport">Desporto</option><option value="culture">Cultura</option><option value="education">Educação</option><option value="technology">Tecnologia</option><option value="curiosity">Curiosidades</option></select></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg"><label class="fl">Origem</label><select class="fi fi-sel" id="f-orig"><option value="angola">🇦🇴 Angola</option><option value="international">🌍 Internacional</option></select></div>
+      <div class="fg"><label class="fl">Frequência</label><select class="fi fi-sel" id="f-freq"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="60">1 hora</option></select></div>
+    </div>
+    <div class="fg"><label class="fl">Projecto</label><select class="fi fi-sel" id="f-proj-s"><option value="">Global (todos)</option>${projOpts}</select></div>
+    <div class="modal-acoes">
+      <button class="btn b-sur" onclick="fecharModal()">Cancelar</button>
+      <button class="btn b-ou" onclick="adicionarFonte()">✓ Adicionar</button>
+    </div>`;
+  }
+  else if(tipo==='novo-projeto'){
+    html=`<div class="modal-titulo">Novo Projecto</div>
+    <div class="modal-sub">Máximo de 3 projectos</div>
+    <div class="fg"><label class="fl">Nome <span class="req">*</span></label><input type="text" class="fi" id="np-nome" placeholder="Ex: Marca Angola"></div>
+    <div class="fg"><label class="fl">Descrição</label><input type="text" class="fi" id="np-desc" placeholder="Breve descrição..."></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg"><label class="fl">Ícone</label><input type="text" class="fi" id="np-ic" value="🇦🇴" placeholder="Emoji"></div>
+      <div class="fg"><label class="fl">Cor</label><input type="color" class="fi" id="np-cor" value="#0A2647" style="height:42px;cursor:pointer"></div>
+    </div>
+    <div class="fg"><label class="fl">Redes Sociais</label>
+      <div style="display:flex;gap:7px;flex-wrap:wrap" id="np-redes">
+        <div class="r-btn on" data-r="ig"><span class="rede r-ig">IG</span>Instagram</div>
+        <div class="r-btn on" data-r="fb"><span class="rede r-fb">FB</span>Facebook</div>
+        <div class="r-btn" data-r="th"><span class="rede r-th">TH</span>Threads</div>
+        <div class="r-btn" data-r="tk"><span class="rede r-tk">TK</span>TikTok</div>
+        <div class="r-btn" data-r="li"><span class="rede r-li">LI</span>LinkedIn</div>
+      </div>
+    </div>
+    <div class="modal-acoes">
+      <button class="btn b-sur" onclick="fecharModal()">Cancelar</button>
+      <button class="btn b-ou" onclick="criarProjecto()">✓ Criar</button>
+    </div>`;
+  }
+  else if(tipo==='editar-proj'){
+    const p=PROJECTOS.find(x=>x._id===dados||x.id===dados);if(!p)return;
+    html=`<div class="modal-titulo">Editar Projecto</div>
+    <div class="fg"><label class="fl">Nome</label><input type="text" class="fi" id="ep-nome" value="${p.name||''}"></div>
+    <div class="fg"><label class="fl">Descrição</label><input type="text" class="fi" id="ep-desc" value="${p.description||''}"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg"><label class="fl">Ícone</label><input type="text" class="fi" id="ep-ic" value="${p.icon||'🇦🇴'}"></div>
+      <div class="fg"><label class="fl">Cor</label><input type="color" class="fi" id="ep-cor" value="${p.color||'#0A2647'}" style="height:42px;cursor:pointer"></div>
+    </div>
+    <div class="modal-acoes">
+      <button class="btn b-mau" onclick="eliminarProjecto('${dados}')">🗑 Eliminar</button>
+      <button class="btn b-sur" onclick="fecharModal()">Cancelar</button>
+      <button class="btn b-ou" onclick="editarProjecto('${dados}')">💾 Guardar</button>
+    </div>`;
+  }
+  else if(tipo==='api'){
+    const ns={ig:'Instagram Graph API',fb:'Facebook Graph API',th:'Threads API'};
+    const cs={ig:[{id:'ai-tok',l:'Access Token',p:'EAABwz...'},{id:'ai-acc',l:'Business Account ID',p:'17841400...'}],fb:[{id:'af-tok',l:'Page Access Token',p:'EAABwz...'},{id:'af-pag',l:'Page ID',p:'123456...'}],th:[{id:'at-tok',l:'Access Token',p:'...'}]};
+    const ks={ig:['INSTAGRAM_ACCESS_TOKEN','INSTAGRAM_BUSINESS_ACCOUNT_ID'],fb:['FACEBOOK_ACCESS_TOKEN','FACEBOOK_PAGE_ID'],th:['THREADS_ACCESS_TOKEN']};
+    html=`<div class="modal-titulo">Configurar: ${ns[dados]||dados}</div>
+    <div class="modal-sub">Gere os tokens em <a href="https://developers.facebook.com" target="_blank">developers.facebook.com</a></div>
+    ${(cs[dados]||[]).map(f=>`<div class="fg"><label class="fl">${f.l}</label><input type="password" class="fi" id="${f.id}" placeholder="${f.p}"></div>`).join('')}
+    <div class="modal-acoes">
+      <button class="btn b-sur" onclick="fecharModal()">Cancelar</button>
+      <button class="btn b-ou" onclick="guardarAPI('${dados}',${JSON.stringify(cs[dados]||[])},${JSON.stringify(ks[dados]||[])})">💾 Guardar</button>
+    </div>`;
+  }
+  if(!html)return;
+  el('modal-corpo').innerHTML=html;
+  el('modal').classList.add('vis');
+}
+
+async function guardarEdicao(id){
+  const r=await api('PUT',`/posts/${id}`,{title:el('e-titulo')?.value,caption_ig:el('e-ig')?.value,caption_fb:el('e-fb')?.value,image_url:el('e-img')?.value});
+  if(r?.ok){const p=POSTS.find(x=>x._id===id||x.id===id);if(p&&r.post)Object.assign(p,r.post);renderizarTudo();fecharModal();notif('✓ Post actualizado!','ok');}
+  else notif(r?.error||'Erro','mau');
+}
+async function criarProjecto(){
+  const nome=el('np-nome')?.value.trim();
+  if(!nome){notif('⚠ Nome obrigatório','mau');return;}
+  const redes=[...document.querySelectorAll('#np-redes .r-btn.on')].map(r=>r.dataset.r);
+  const r=await api('POST','/projects',{name:nome,description:el('np-desc')?.value,icon:el('np-ic')?.value,color:el('np-cor')?.value,networks:redes,slug:nome.toLowerCase().replace(/\s+/g,'-')});
+  if(r?.ok){const d=await api('GET','/projects');if(d?.projects){PROJECTOS=d.projects;actualizarSelectProjectos();}renderizarProjectos();fecharModal();notif('✓ Projecto criado!','ok');}
+  else notif(r?.error||'Erro','mau');
+}
+async function editarProjecto(id){
+  const r=await api('PUT',`/projects/${id}`,{name:el('ep-nome')?.value,description:el('ep-desc')?.value,icon:el('ep-ic')?.value,color:el('ep-cor')?.value});
+  if(r?.ok){const d=await api('GET','/projects');if(d?.projects){PROJECTOS=d.projects;actualizarSelectProjectos();}renderizarProjectos();fecharModal();notif('✓ Projecto actualizado!','ok');}
+}
+async function eliminarProjecto(id){
+  if(!confirm('Eliminar este projecto?'))return;
+  const r=await api('DELETE',`/projects/${id}`);
+  if(r?.ok){PROJECTOS=PROJECTOS.filter(p=>p._id!==id);actualizarSelectProjectos();renderizarProjectos();fecharModal();notif('Projecto eliminado','info');}
+  else notif(r?.error||'Erro','mau');
+}
+async function guardarAPI(rede,campos,chaves){
+  const payload={};
+  campos.forEach((c,i)=>{const v=el(c.id)?.value;if(v&&chaves[i])payload[chaves[i]]=v;});
+  if(!Object.keys(payload).length){notif('⚠ Introduza as credenciais','mau');return;}
+  const r=await api('POST','/settings',payload);
+  if(r?.ok){fecharModal();notif(`✓ ${rede.toUpperCase()} guardado!`,'ok');}else notif('Erro','mau');
+}
+function fecharModal(){el('modal').classList.remove('vis');}
+
+// ════════════════════════════════════════════
+//  PWA
+// ════════════════════════════════════════════
+function instalarPWA(){
+  if(window._pwa){window._pwa.prompt();window._pwa.userChoice.then(r=>{if(r.outcome==='accepted'){notif('✓ App instalada!','ok');el('btn-pwa').style.display='none';}window._pwa=null;});}
+}
+
+// ════════════════════════════════════════════
+//  EVENTOS
+// ════════════════════════════════════════════
+document.addEventListener('click',e=>{const rb=e.target.closest('.r-btn');if(rb)rb.classList.toggle('on');});
+
+// ════════════════════════════════════════════
+//  TOASTS
+// ════════════════════════════════════════════
+function notif(msg,tipo=''){
+  const w=el('toasts'),d=document.createElement('div');
+  d.className='toast'+(tipo?' '+tipo:'');d.textContent=msg;
+  w.appendChild(d);
+  setTimeout(()=>{d.classList.add('sair');setTimeout(()=>d.remove(),240);},2800);
+}
+</script>
+</body>
+</html>

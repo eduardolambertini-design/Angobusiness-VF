@@ -1,0 +1,24 @@
+const express = require('express');
+const { query } = require('../config/database');
+const { autenticar } = require('../middleware/auth');
+const router = express.Router();
+
+router.get('/stats', autenticar, async(req,res)=>{try{const now=new Date();const mes=now.getMonth()+1;const ano=now.getFullYear();const{rows:s}=await query(`SELECT COUNT(*) AS total,COALESCE(SUM(valor_cobrado),0) AS receitas,COALESCE(SUM(valor_cobrado),0) AS lucro FROM spa_sessoes WHERE EXTRACT(MONTH FROM data)=$1 AND EXTRACT(YEAR FROM data)=$2 AND pago=TRUE`,[mes,ano]);const{rows:cl}=await query('SELECT COUNT(*) AS total FROM spa_clientes WHERE activo=TRUE');res.json({total_sessoes:parseInt(s[0].total),receitas_mes:parseFloat(s[0].receitas),total_clientes:parseInt(cl[0].total)});}catch(e){res.status(500).json({erro:e.message});}});
+
+router.get('/servicos', autenticar, async(req,res)=>{try{const{rows}=await query('SELECT * FROM spa_servicos WHERE activo=TRUE ORDER BY categoria,nome');res.json(rows);}catch(e){res.status(500).json({erro:e.message});}});
+router.post('/servicos', autenticar, async(req,res)=>{try{const{nome,descricao,preco,duracao_min,categoria}=req.body;const{rows}=await query(`INSERT INTO spa_servicos(nome,descricao,preco,duracao_min,categoria)VALUES($1,$2,$3,$4,$5)RETURNING *`,[nome,descricao,preco,duracao_min||60,categoria||'Massagem']);res.status(201).json(rows[0]);}catch(e){res.status(500).json({erro:e.message});}});
+router.put('/servicos/:id', autenticar, async(req,res)=>{try{const{nome,descricao,preco,duracao_min,categoria}=req.body;await query('UPDATE spa_servicos SET nome=$1,descricao=$2,preco=$3,duracao_min=$4,categoria=$5 WHERE id=$6',[nome,descricao,preco,duracao_min,categoria,req.params.id]);res.json({sucesso:true});}catch(e){res.status(500).json({erro:e.message});}});
+router.delete('/servicos/:id', autenticar, async(req,res)=>{try{await query('UPDATE spa_servicos SET activo=FALSE WHERE id=$1',[req.params.id]);res.json({sucesso:true});}catch(e){res.status(500).json({erro:e.message});}});
+
+router.get('/clientes', autenticar, async(req,res)=>{try{const{rows}=await query('SELECT * FROM spa_clientes WHERE activo=TRUE ORDER BY nome');res.json(rows);}catch(e){res.status(500).json({erro:e.message});}});
+router.post('/clientes', autenticar, async(req,res)=>{try{const{nome,telefone,email,data_nasc}=req.body;const{rows}=await query(`INSERT INTO spa_clientes(nome,telefone,email,data_nasc)VALUES($1,$2,$3,$4)RETURNING *`,[nome,telefone,email,data_nasc||null]);res.status(201).json(rows[0]);}catch(e){res.status(500).json({erro:e.message});}});
+router.put('/clientes/:id', autenticar, async(req,res)=>{try{const{nome,telefone,email}=req.body;await query('UPDATE spa_clientes SET nome=$1,telefone=$2,email=$3 WHERE id=$4',[nome,telefone,email,req.params.id]);res.json({sucesso:true});}catch(e){res.status(500).json({erro:e.message});}});
+router.delete('/clientes/:id', autenticar, async(req,res)=>{try{await query('UPDATE spa_clientes SET activo=FALSE WHERE id=$1',[req.params.id]);res.json({sucesso:true});}catch(e){res.status(500).json({erro:e.message});}});
+
+router.get('/sessoes', autenticar, async(req,res)=>{try{const{mes,ano}=req.query;let sql=`SELECT s.*,COALESCE(c.nome,'Eventual') AS cliente_nome,sv.nome AS servico_nome FROM spa_sessoes s LEFT JOIN spa_clientes c ON c.id=s.cliente_id LEFT JOIN spa_servicos sv ON sv.id=s.servico_id WHERE 1=1`;const p=[];if(mes&&ano){p.push(mes,ano);sql+=` AND EXTRACT(MONTH FROM s.data)=$${p.length-1} AND EXTRACT(YEAR FROM s.data)=$${p.length}`;}sql+=' ORDER BY s.data DESC';const{rows}=await query(sql,p);res.json(rows);}catch(e){res.status(500).json({erro:e.message});}});
+router.post('/sessoes', autenticar, async(req,res)=>{try{const{cliente_id,servico_id,data,hora,valor_cobrado,pago,observacoes}=req.body;const dt=data||new Date().toISOString().split('T')[0];const{rows}=await query(`INSERT INTO spa_sessoes(cliente_id,servico_id,data,hora,valor_cobrado,pago,observacoes)VALUES($1,$2,$3,$4,$5,$6,$7)RETURNING *`,[cliente_id||null,servico_id||null,dt,hora||null,valor_cobrado,pago!==false,observacoes]);if(pago!==false){await query(`INSERT INTO caixa_movimentos(tipo,negocio_id,valor,descricao,data)SELECT 'E',n.id,$1,$2,$3 FROM negocios n WHERE n.tipo_actividade='spa' LIMIT 1`,[valor_cobrado,`Sessão SPA`,dt]).catch(()=>{});}res.status(201).json(rows[0]);}catch(e){res.status(500).json({erro:e.message});}});
+router.delete('/sessoes/:id', autenticar, async(req,res)=>{try{await query('DELETE FROM spa_sessoes WHERE id=$1',[req.params.id]);res.json({sucesso:true});}catch(e){res.status(500).json({erro:e.message});}});
+
+router.get('/materiais', autenticar, async(req,res)=>{try{const{rows}=await query('SELECT * FROM spa_materiais WHERE activo=TRUE ORDER BY nome');res.json(rows);}catch(e){res.status(500).json({erro:e.message});}});
+
+module.exports = router;
